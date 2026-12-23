@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAEVA — Catálogo Web | Indumentaria para mujer, hombre & accesorios</title>
+    <meta name="description" content="Catálogo oficial de MAEVA en San Vicente. Indumentaria para mujer, hombre & accesorios: urbano, vestidos, línea deportiva, ropa interior y jeans. Llevamos sin cargo a Oberá, envíos a coordinar y retiro en local.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display (Editorial Serif) & Montserrat (Clean UI Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#5E0B22',
+                        burgundyDark: '#3A0715',
+                        olive: '#4A4D16',
+                        cream: '#F7F1E8',
+                        champagne: '#E8DCCB',
+                        terracotta: '#C27B66',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hero silk gradient with slow organic flow */
+        .hero-silk {
+            background: radial-gradient(circle at 20% 20%, rgba(132, 26, 56, 0.9) 0%, #5E0B22 45%, #3A0715 100%);
+            background-size: 160% 160%;
+            animation: silkFlow 14s ease-in-out infinite;
+        }
+        @keyframes silkFlow {
+            0% { background-position: 0% 25%; }
+            50% { background-position: 100% 75%; }
+            100% { background-position: 0% 25%; }
+        }
+
+        /* Subtle floating watermark in Hero */
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(1.4deg); }
+        }
+        .hero-watermark-float {
+            animation: heroFloat 8s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Soft diagonal shimmer on primary Hero CTA */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+            transform: skewX(-22deg);
+            animation: shimmerSweep 4.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes shimmerSweep {
+            0%, 58% { left: -130%; }
+            100% { left: 160%; }
+        }
+
+        /* Top announcement infinite marquee */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 34s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track,
+        .marquee-wrapper:focus-within .marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Product card hover lift & warm shadow + staggered enter */
+        .product-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 32px -12px rgba(94, 11, 34, 0.14), 0 6px 14px -8px rgba(74, 77, 22, 0.08);
+        }
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-stagger {
+            opacity: 0;
+            animation: cardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: var(--stagger-delay, 0ms);
+        }
+
+        /* Cart badge pop/bounce micro-interaction */
+        @keyframes badgePop {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.38); }
+            68% { transform: scale(0.92); }
+            100% { transform: scale(1); }
+        }
+        .badge-pop {
+            animation: badgePop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Color tint filters for original transparent black logo.png (preserves exact pixels & proportions) */
+        .logo-cream {
+            filter: brightness(0) saturate(100%) invert(97%) sepia(12%) saturate(269%) hue-rotate(343deg) brightness(102%) contrast(94%);
+        }
+        .logo-burgundy {
+            filter: brightness(0) saturate(100%) invert(11%) sepia(65%) saturate(4701%) hue-rotate(331deg) brightness(79%) contrast(103%);
+        }
+
+        /* Hide horizontal scrollbar on mobile category chips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom vertical scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F1E8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C2B29F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5E0B22;
+        }
+
+        /* Toast & Drawer transitions */
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, 14px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-active {
+            animation: toastIn 0.22s ease-out forwards;
+        }
+
+        .drawer-panel {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .drawer-backdrop {
+            transition: opacity 0.25s ease;
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important;
+            }
+            .hero-silk,
+            .hero-watermark-float,
+            .btn-shimmer::after,
+            .marquee-track,
+            .card-stagger,
+            .badge-pop,
+            .toast-active {
+                animation: none !important;
+            }
+            .btn-shimmer::after {
+                display: none !important;
+            }
+            .card-stagger,
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .product-card:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-burgundyDark font-sans antialiased selection:bg-burgundy selection:text-cream pb-24 md:pb-0 overflow-x-hidden">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-burgundyDark text-cream px-5 py-3 rounded-full text-xs sm:text-sm font-medium tracking-wide border border-champagne/30 shadow-lg flex items-center gap-2 max-w-[92vw]">
+        <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message" class="truncate">Agregado a tu lista de pedido</span>
+    </div>
+
+    <!-- Top Announcement Marquee -->
+    <div class="marquee-wrapper bg-burgundyDark text-champagne text-[11px] sm:text-xs py-2 overflow-hidden border-b border-burgundy select-none">
+        <div class="marquee-track">
+            <div class="flex items-center shrink-0">
+                <span class="mx-4 whitespace-nowrap"><strong class="font-semibold text-cream">Llevamos sin cargo a Oberá</strong></span>
+                <span class="opacity-50">·</span>
+                <span class="mx-4 whitespace-nowrap opacity-90">Envíos a coordinar y retiro en San Vicente</span>
+                <span class="opacity-50">·</span>
+                <span class="mx-4 whitespace-nowrap opacity-90">Atención personalizada por WhatsApp</span>
+                <span class="opacity-50">·</span>
+                <span class="mx-4 whitespace-nowrap"><strong class="font-semibold text-cream">Llevamos sin cargo a Oberá</strong></span>
+                <span class="opacity-50">·</span>
+                <span class="mx-4 whitespace-nowrap opacity-90">Envíos a coordinar y retiro en San Vicente</span>
+                <span class="opacity-50">·</span>
+                <span class="mx-4 whitespace-nowrap opacity-90">Atención personalizada por WhatsApp</span>
+                <span class="opacity-50">·</span>
+            </div>
+            <div class="flex items-center shrink-0" aria-hidden="true">
+                <span class="mx-4 whitespace-nowrap"><strong class="font-semibold text-cream">Llevamos sin cargo a Oberá</strong></span>
+                <span class="opacity-50">·</span>
+                <span class="mx-4 whitespace-nowrap opacity-90">Envíos a coordinar y retiro en San Vicente</span>
+                <span class="opacity-50">·</span>
+                <span class="mx-4 whitespace-nowrap opacity-90">Atención personalizada por WhatsApp</span>
+                <span class="opacity-50">·</span>
+                <span class="mx-4 whitespace-nowrap"><strong class="font-semibold text-cream">Llevamos sin cargo a Oberá</strong></span>
+                <span class="opacity-50">·</span>
+                <span class="mx-4 whitespace-nowrap opacity-90">Envíos a coordinar y retiro en San Vicente</span>
+                <span class="opacity-50">·</span>
+                <span class="mx-4 whitespace-nowrap opacity-90">Atención personalizada por WhatsApp</span>
+                <span class="opacity-50">·</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-champagne">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Original Logo -->
+            <a href="#top" class="flex items-center py-2 px-1 shrink-0 group" aria-label="MAEVA Catálogo Inicio">
+                <img src="logo.png" alt="MAEVA" class="h-10 sm:h-12 w-auto object-contain logo-burgundy transition-transform duration-300 group-hover:scale-105">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-xs font-medium uppercase tracking-widest text-burgundyDark/80">
+                <a href="#catalogo" class="hover:text-burgundy transition-colors py-1 whitespace-nowrap">Catálogo</a>
+                <a href="#info-util" class="hover:text-burgundy transition-colors py-1 whitespace-nowrap">Envíos & Pagos</a>
+                <a href="#guia-talles" class="hover:text-burgundy transition-colors py-1 whitespace-nowrap">Guía de Talles</a>
+            </nav>
+
+            <!-- Bag Button + Mobile Nav Toggle -->
+            <div class="flex items-center gap-2">
+                <button id="open-cart-btn" type="button" class="inline-flex items-center gap-2 bg-burgundy hover:bg-olive text-cream px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs font-semibold tracking-wider transition-colors" aria-label="Abrir lista de pedido">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span class="hidden sm:inline uppercase text-[11px] tracking-widest">Mi Pedido</span>
+                    <span id="header-cart-count" class="bg-cream text-burgundy text-[11px] font-bold min-w-[20px] h-5 px-1.5 rounded-full inline-flex items-center justify-center">0</span>
+                </button>
+
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 text-burgundy rounded-lg hover:bg-champagne/50" aria-label="Abrir menú">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-champagne px-4 pb-4 pt-2 space-y-1 text-xs font-medium uppercase tracking-widest">
+            <a href="#catalogo" class="block py-2.5 px-3 rounded-lg hover:bg-champagne/50">Catálogo de prendas</a>
+            <a href="#info-util" class="block py-2.5 px-3 rounded-lg hover:bg-champagne/50">Medios de pago & Envíos</a>
+            <a href="#guia-talles" class="block py-2.5 px-3 rounded-lg hover:bg-champagne/50">Guía de talles</a>
+        </div>
+    </header>
+
+    <!-- a) HERO -->
+    <section id="top" class="hero-silk text-cream relative overflow-hidden px-4 py-12 sm:py-20">
+        <!-- Subtle Original Logo Watermark with gentle float -->
+        <img src="logo.png" alt="" aria-hidden="true" class="hero-watermark-float w-[360px] sm:w-[500px] h-auto object-contain logo-cream opacity-[0.05] absolute -right-14 -bottom-10 pointer-events-none select-none">
+
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <!-- Shipping & Pickup Pill -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-cream/10 border border-champagne/35 text-champagne px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium tracking-wide mb-6">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                </svg>
+                <span><strong class="text-cream font-semibold">Llevamos sin cargo a Oberá</strong> · Envíos y retiro en local</span>
+            </div>
+
+            <!-- Original Logo Centered -->
+            <h1 class="sr-only">MAEVA — Indumentaria para mujer, hombre & accesorios</h1>
+            <div class="flex justify-center px-4 py-2 mb-3">
+                <img src="logo.png" alt="MAEVA" class="w-48 sm:w-64 md:w-72 h-auto object-contain logo-cream mx-auto">
+            </div>
+
+            <!-- Divider -->
+            <div class="flex items-center gap-4 w-48 sm:w-64 mx-auto my-4 opacity-70">
+                <span class="h-px flex-1 bg-champagne"></span>
+                <svg class="w-3 h-3 text-champagne" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+                </svg>
+                <span class="h-px flex-1 bg-champagne"></span>
+            </div>
+
+            <!-- Tagline -->
+            <p class="font-serif italic text-xl sm:text-3xl text-champagne mb-4">
+                Indumentaria para mujer, hombre & accesorios
+            </p>
+
+            <p class="text-xs sm:text-base text-cream/85 max-w-lg mx-auto leading-relaxed mb-8 font-light">
+                Elegí tus prendas favoritas, seleccioná talle y color, y coordinamos todo de forma personalizada por WhatsApp.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="#catalogo" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cream text-burgundy hover:bg-champagne px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold transition-colors shadow-sm">
+                    Ver catálogo
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+                <a href="#info-util" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-champagne/50 text-cream hover:bg-cream/10 px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-colors">
+                    Envíos y Talles
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- b) FILTROS RÁPIDOS & c) GRILLA DE PRODUCTOS -->
+    <main id="catalogo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-16 scroll-mt-16">
+
+        <!-- Section Header -->
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="text-[11px] uppercase tracking-[0.25em] text-olive font-semibold block mb-1">Temporada Actual</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-burgundy">Nuestro Catálogo</h2>
+            </div>
+            <p id="results-counter" class="text-xs font-medium text-burgundyDark/65">
+                Mostrando 12 prendas
+            </p>
+        </div>
+
+        <!-- Category Filter Chips (Mobile horizontal scroll, Desktop flex-wrap) -->
+        <div class="-mx-4 px-4 sm:mx-0 sm:px-0 mb-5">
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 sm:flex-wrap" role="tablist" aria-label="Filtrar por categoría">
+                <!-- Populated dynamically from CATEGORIAS -->
+            </div>
+        </div>
+
+        <!-- Search & Availability Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-8 bg-white/60 border border-champagne rounded-2xl p-3 sm:p-3.5">
+            <div class="relative flex-1">
+                <svg class="w-4 h-4 text-burgundyDark/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+                </svg>
+                <input
+                    id="search-input"
+                    type="search"
+                    placeholder="Buscar por prenda, color o tela (ej. jean, satén, borgoña)..."
+                    class="w-full bg-cream/70 border border-champagne rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-burgundyDark placeholder:text-burgundyDark/45 focus:outline-none focus:border-burgundy"
+                >
+            </div>
+            <label class="inline-flex items-center gap-2.5 px-3 py-1.5 text-xs font-medium text-burgundyDark/85 cursor-pointer select-none shrink-0">
+                <input id="only-available-toggle" type="checkbox" class="w-4 h-4 rounded accent-[#4A4D16] cursor-pointer">
+                <span>Solo disponibles</span>
+            </label>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Rendered by JavaScript -->
+        </div>
+
+        <!-- Empty Filter State -->
+        <div id="empty-state" class="hidden text-center py-16 px-6 bg-white/60 border border-champagne rounded-3xl">
+            <div class="w-14 h-14 rounded-full bg-cream border border-champagne mx-auto mb-4 flex items-center justify-center text-burgundy">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+                </svg>
+            </div>
+            <h3 class="font-serif text-2xl text-burgundy mb-2">No encontramos prendas con ese filtro</h3>
+            <p class="text-xs sm:text-sm text-burgundyDark/75 mb-6 max-w-md mx-auto">
+                Probá eligiendo otra categoría o borrando la búsqueda para ver todo el stock disponible.
+            </p>
+            <button id="reset-filters-btn" type="button" class="bg-burgundy hover:bg-olive text-cream px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-colors">
+                Ver todas las prendas
+            </button>
+        </div>
+
+        <!-- Banner Grupo de Novedades por WhatsApp -->
+        <div class="reveal mt-12 sm:mt-16 bg-olive text-cream rounded-3xl p-6 sm:p-9 border border-olive flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+            <div class="text-center md:text-left max-w-xl relative z-10">
+                <span class="inline-block text-[10px] uppercase tracking-[0.25em] text-champagne font-semibold mb-2">Comunidad MAEVA</span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-cream mb-2">Sumate a nuestro grupo de novedades</h3>
+                <p class="text-xs sm:text-sm text-cream/85 leading-relaxed">
+                    Enterate antes que nadie de nuevos ingresos, reposiciones, promos exclusivas y días de entrega sin cargo a Oberá.
+                </p>
+            </div>
+            <a
+                href="https://chat.whatsapp.com/KAr2yUEGP4aDokmRNjTvC0"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2.5 bg-cream hover:bg-champagne text-burgundy px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-colors shadow-sm relative z-10"
+            >
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                Unirme al grupo de WhatsApp
+            </a>
+        </div>
+    </main>
+
+    <!-- e) SECCIÓN DE INFORMACIÓN ÚTIL -->
+    <section id="info-util" class="border-t border-champagne bg-white/45 py-16 sm:py-20 scroll-mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-10 sm:mb-12 text-center sm:text-left">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-olive font-semibold block mb-1.5">Antes de pedir</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-burgundy">Información útil</h2>
+                <p class="text-xs sm:text-sm text-burgundyDark/75 mt-2 max-w-xl">
+                    Queremos que comprar en MAEVA sea simple, claro y cercano. Si tenés alguna duda, nos escribís por WhatsApp y te asesoramos al instante.
+                </p>
+            </div>
+
+            <!-- 4 Info Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+                <!-- Medios de pago -->
+                <div class="reveal bg-cream border border-champagne rounded-2xl p-6" style="--reveal-delay: 0ms;">
+                    <div class="w-11 h-11 rounded-full bg-white border border-champagne flex items-center justify-center text-burgundy mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-2">Medios de pago</h3>
+                    <ul class="space-y-1.5 text-xs text-burgundyDark/80 leading-relaxed">
+                        <li>• <strong>Transferencia / Efectivo:</strong> 10% OFF en prendas seleccionadas.</li>
+                        <li>• <strong>Débito y Crédito:</strong> cuotas sin interés según banco.</li>
+                        <li>• Pago seguro al coordinar por WhatsApp o al retirar.</li>
+                    </ul>
+                </div>
+
+                <!-- Envíos -->
+                <div class="reveal bg-cream border border-champagne rounded-2xl p-6" style="--reveal-delay: 75ms;">
+                    <div class="w-11 h-11 rounded-full bg-white border border-champagne flex items-center justify-center text-burgundy mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-2">Cómo funcionan los envíos</h3>
+                    <div class="inline-block bg-olive text-cream text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full mb-2.5">
+                        Llevamos sin cargo a Oberá
+                    </div>
+                    <ul class="space-y-1.5 text-xs text-burgundyDark/80 leading-relaxed">
+                        <li>• <strong>Oberá:</strong> llevamos tu pedido sin cargo coordinando por WhatsApp.</li>
+                        <li>• <strong>Retiro en local:</strong> sin cargo en Tupac Amarú 1.524, San Vicente.</li>
+                        <li>• <strong>Envíos a coordinar:</strong> realizamos envíos a otras localidades.</li>
+                    </ul>
+                </div>
+
+                <!-- Cambios & Asesoramiento -->
+                <div class="reveal bg-cream border border-champagne rounded-2xl p-6" style="--reveal-delay: 150ms;">
+                    <div class="w-11 h-11 rounded-full bg-white border border-champagne flex items-center justify-center text-burgundy mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-2">Cambios y medidas</h3>
+                    <ul class="space-y-1.5 text-xs text-burgundyDark/80 leading-relaxed">
+                        <li>• Cambios dentro de los <strong>15 días</strong> con etiqueta y sin uso.</li>
+                        <li>• Antes de cerrar tu pedido te pasamos las medidas exactas de cada prenda.</li>
+                        <li>• Ropa interior sin cambio por higiene.</li>
+                    </ul>
+                </div>
+
+                <!-- Horarios y Ubicación -->
+                <div class="reveal bg-burgundy text-cream border border-burgundy rounded-2xl p-6 flex flex-col justify-between" style="--reveal-delay: 225ms;">
+                    <div>
+                        <div class="w-11 h-11 rounded-full bg-cream/10 border border-champagne/30 flex items-center justify-center text-champagne mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl text-cream mb-2">Horarios y local</h3>
+                        <p class="text-xs text-cream/90 leading-relaxed mb-2">
+                            <strong>Ubicación:</strong> Tupac Amarú 1.524 - San Vicente
+                        </p>
+                        <p class="text-xs text-cream/90 leading-relaxed mb-2">
+                            <strong>Horarios:</strong> Lunes a Sábado de 08:00 a 12:00 y de 15:30 a 19:30 hs.
+                        </p>
+                        <p class="text-xs text-champagne leading-relaxed">
+                            <strong>WhatsApp:</strong> +54 9 3755 53-1826
+                        </p>
+                    </div>
+                    <a id="direct-wa-link" href="https://wa.me/5493755531826" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center gap-2 bg-cream text-burgundy hover:bg-champagne py-2.5 px-4 rounded-full text-[11px] uppercase tracking-widest font-semibold transition-colors">
+                        Consultar por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Guía de Talles Básica -->
+            <div id="guia-talles" class="reveal bg-cream border border-champagne rounded-3xl p-6 sm:p-8 scroll-mt-24">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-olive font-semibold block mb-1">Referencia orientativa</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-burgundy">Guía de talles básica</h3>
+                    </div>
+                    <p class="text-xs text-burgundyDark/75 max-w-md">
+                        Medidas aproximadas en centímetros tomadas sobre el cuerpo. Si dudás entre dos talles, escribinos y te ayudamos a elegir tranquila.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Tabla Prendas Superiores / Vestidos / Deportiva -->
+                    <div class="bg-white/80 border border-champagne rounded-2xl overflow-hidden">
+                        <div class="bg-burgundy/5 px-5 py-3 border-b border-champagne">
+                            <h4 class="text-xs uppercase tracking-widest font-semibold text-burgundy">Prendas superiores, vestidos y deportiva</h4>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead class="text-[11px] uppercase tracking-wider text-olive border-b border-champagne/80">
+                                    <tr>
+                                        <th class="py-3 px-4">Talle</th>
+                                        <th class="py-3 px-4">Busto</th>
+                                        <th class="py-3 px-4">Cintura</th>
+                                        <th class="py-3 px-4">Cadera</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-champagne/60 text-burgundyDark/85">
+                                    <tr>
+                                        <td class="py-3 px-4 font-semibold text-burgundy">S</td>
+                                        <td class="py-3 px-4">84 - 88 cm</td>
+                                        <td class="py-3 px-4">64 - 68 cm</td>
+                                        <td class="py-3 px-4">90 - 94 cm</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-semibold text-burgundy">M</td>
+                                        <td class="py-3 px-4">89 - 94 cm</td>
+                                        <td class="py-3 px-4">69 - 74 cm</td>
+                                        <td class="py-3 px-4">95 - 100 cm</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-semibold text-burgundy">L</td>
+                                        <td class="py-3 px-4">95 - 101 cm</td>
+                                        <td class="py-3 px-4">75 - 81 cm</td>
+                                        <td class="py-3 px-4">101 - 107 cm</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-semibold text-burgundy">XL</td>
+                                        <td class="py-3 px-4">102 - 108 cm</td>
+                                        <td class="py-3 px-4">82 - 88 cm</td>
+                                        <td class="py-3 px-4">108 - 114 cm</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tabla Jeans -->
+                    <div class="bg-white/80 border border-champagne rounded-2xl overflow-hidden">
+                        <div class="bg-olive/10 px-5 py-3 border-b border-champagne">
+                            <h4 class="text-xs uppercase tracking-widest font-semibold text-olive">Jeans y pantalones</h4>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead class="text-[11px] uppercase tracking-wider text-olive border-b border-champagne/80">
+                                    <tr>
+                                        <th class="py-3 px-4">Talle</th>
+                                        <th class="py-3 px-4">Cintura</th>
+                                        <th class="py-3 px-4">Cadera</th>
+                                        <th class="py-3 px-4">Equiv.</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-champagne/60 text-burgundyDark/85">
+                                    <tr>
+                                        <td class="py-3 px-4 font-semibold text-burgundy">36</td>
+                                        <td class="py-3 px-4">62 - 66 cm</td>
+                                        <td class="py-3 px-4">88 - 92 cm</td>
+                                        <td class="py-3 px-4">XS / S</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-semibold text-burgundy">38</td>
+                                        <td class="py-3 px-4">67 - 71 cm</td>
+                                        <td class="py-3 px-4">93 - 97 cm</td>
+                                        <td class="py-3 px-4">S / M</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-semibold text-burgundy">40</td>
+                                        <td class="py-3 px-4">72 - 76 cm</td>
+                                        <td class="py-3 px-4">98 - 102 cm</td>
+                                        <td class="py-3 px-4">M</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-semibold text-burgundy">42 - 44</td>
+                                        <td class="py-3 px-4">77 - 86 cm</td>
+                                        <td class="py-3 px-4">103 - 112 cm</td>
+                                        <td class="py-3 px-4">L / XL</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-burgundyDark text-cream/85 py-14 px-4 border-t border-burgundy">
+        <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
+            <a href="#top" class="mb-4 p-2" aria-label="Volver arriba">
+                <img src="logo.png" alt="MAEVA" class="h-12 sm:h-14 w-auto object-contain logo-cream mx-auto">
+            </a>
+            <p class="font-serif italic text-champagne text-base sm:text-lg mb-4">
+                Indumentaria para mujer, hombre & accesorios · Antes Joyas de Seda
+            </p>
+            <div class="text-xs text-cream/80 space-y-1.5 mb-6 max-w-lg">
+                <p><strong>Local:</strong> Tupac Amarú 1.524 - San Vicente</p>
+                <p><strong>Horarios:</strong> Lunes a Sábado de 08:00 a 12:00 y de 15:30 a 19:30 hs.</p>
+                <p class="text-champagne font-medium">Llevamos sin cargo a Oberá · Envíos a coordinar y retiro en local</p>
+                <p>
+                    <strong>WhatsApp:</strong>
+                    <a href="https://wa.me/5493755531826" target="_blank" rel="noopener noreferrer" class="underline hover:text-champagne transition-colors">+54 9 3755 53-1826</a>
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-widest text-champagne/80 mb-6">
+                <a href="#catalogo" class="hover:text-cream transition-colors">Catálogo</a>
+                <a href="#info-util" class="hover:text-cream transition-colors">Envíos & Pagos</a>
+                <a href="#guia-talles" class="hover:text-cream transition-colors">Guía de Talles</a>
+                <a href="https://chat.whatsapp.com/KAr2yUEGP4aDokmRNjTvC0" target="_blank" rel="noopener noreferrer" class="hover:text-cream transition-colors">Grupo de Novedades</a>
+            </div>
+            <p class="text-[11px] text-champagne/60 tracking-wider">
+                @maeva.indumentaria · Atención personalizada por WhatsApp
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile Cart Bar (visible when cart has items) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-30 md:hidden hidden">
+        <button id="floating-cart-btn" type="button" class="w-full bg-burgundyDark text-cream border border-champagne/30 rounded-full px-5 py-3.5 shadow-xl flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span id="floating-cart-count" class="bg-cream text-burgundy text-xs font-bold min-w-[24px] h-6 px-2 rounded-full inline-flex items-center justify-center">0</span>
+                <span class="text-xs font-medium tracking-wide">Ver mi pedido</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="floating-cart-total" class="text-sm font-semibold text-champagne">$0</span>
+                <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </div>
+        </button>
+    </div>
+
+    <!-- d) CARRITO / LISTA DE PEDIDO (Bolsita lateral modal) -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Tu lista de pedido">
+        <!-- Backdrop -->
+        <div id="cart-backdrop" class="drawer-backdrop fixed inset-0 bg-burgundyDark/55 backdrop-blur-[2px] opacity-0"></div>
+
+        <!-- Panel -->
+        <aside id="cart-panel" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-cream shadow-2xl flex flex-col translate-x-full border-l border-champagne">
+            <!-- Drawer Header -->
+            <div class="px-5 py-4 bg-white/80 border-b border-champagne flex items-center justify-between">
+                <div>
+                    <h2 class="font-serif text-2xl text-burgundy leading-tight">Tu lista de pedido</h2>
+                    <p id="drawer-subtitle" class="text-[11px] text-burgundyDark/65 mt-0.5">0 prendas seleccionadas</p>
+                </div>
+                <button id="close-cart-btn" type="button" class="p-2 text-burgundyDark/70 hover:text-burgundy rounded-full hover:bg-champagne/50 transition-colors" aria-label="Cerrar bolsita">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Drawer Footer -->
+            <div id="cart-footer" class="hidden border-t border-champagne bg-white/85 px-5 py-4 space-y-3.5">
+                <!-- Delivery Preference -->
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest text-olive font-semibold block mb-1.5">Modalidad de entrega</span>
+                    <div class="grid grid-cols-2 gap-1.5" id="delivery-options">
+                        <button type="button" data-delivery="A coordinar" class="delivery-opt py-1.5 px-2 rounded-lg text-[11px] font-medium border border-burgundy bg-burgundy text-cream transition-colors">A coordinar</button>
+                        <button type="button" data-delivery="Envío sin cargo a Oberá" class="delivery-opt py-1.5 px-2 rounded-lg text-[11px] font-medium border border-champagne bg-cream text-burgundyDark hover:border-burgundy/50 transition-colors">Sin cargo a Oberá</button>
+                        <button type="button" data-delivery="Retiro en local (San Vicente)" class="delivery-opt py-1.5 px-2 rounded-lg text-[11px] font-medium border border-champagne bg-cream text-burgundyDark hover:border-burgundy/50 transition-colors">Retiro en local</button>
+                        <button type="button" data-delivery="Envío a coordinar" class="delivery-opt py-1.5 px-2 rounded-lg text-[11px] font-medium border border-champagne bg-cream text-burgundyDark hover:border-burgundy/50 transition-colors">Otro envío</button>
+                    </div>
+                </div>
+
+                <!-- Optional Note -->
+                <div>
+                    <input
+                        id="cart-note"
+                        type="text"
+                        placeholder="¿Alguna consulta o aclaración? (opcional)"
+                        class="w-full bg-cream/80 border border-champagne rounded-xl px-3.5 py-2 text-xs text-burgundyDark placeholder:text-burgundyDark/45 focus:outline-none focus:border-burgundy"
+                    >
+                </div>
+
+                <!-- Total -->
+                <div class="flex items-baseline justify-between pt-1">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-burgundyDark/70 font-semibold block">Total estimado</span>
+                        <span class="text-[10px] text-burgundyDark/55">El pago se coordina por WhatsApp</span>
+                    </div>
+                    <span id="cart-total" class="font-serif text-2xl font-semibold text-burgundy">$0</span>
+                </div>
+
+                <!-- WhatsApp Checkout CTA -->
+                <button id="whatsapp-checkout-btn" type="button" class="w-full bg-olive hover:bg-burgundy text-cream py-3.5 px-4 rounded-full text-[11px] sm:text-xs uppercase tracking-[0.11em] sm:tracking-[0.15em] font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
+                    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    <span>Coordinar pedido por WhatsApp</span>
+                </button>
+
+                <button id="clear-cart-btn" type="button" class="w-full text-[11px] uppercase tracking-widest text-burgundyDark/55 hover:text-burgundy py-1 transition-colors">
+                    Vaciar lista
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Product Data File (Clean JS Array, ready for local use & GitHub Pages) -->
+    <script src="productos.js"></script>
+
+    <script>
+        // =====================================================================
+        // CONFIGURACIÓN RÁPIDA DE MAEVA — WhatsApp oficial
+        // =====================================================================
+        const WHATSAPP_NUMERO = "5493755531826"; // +54 9 3755 53-1826 (sin "+" ni espacios)
+        const STORAGE_KEY = "maeva_carrito_v1";
+        const CATEGORIAS = [
+            "Todas",
+            "Urbano / Casual",
+            "Noche / Vestidos",
+            "Línea Deportiva",
+            "Ropa Interior",
+            "Jeans",
+            "Accesorios"
+        ];
+
+        // Estado de la aplicación
+        const productos = Array.isArray(window.MAEVA_PRODUCTOS) ? window.MAEVA_PRODUCTOS : [];
+        let categoriaActiva = "Todas";
+        let busquedaActiva = "";
+        let soloDisponibles = false;
+        let modalidadEntrega = "A coordinar";
+        let carrito = cargarCarrito();
+
+        // Selección actual de talle y color por tarjeta de producto
+        const seleccionProducto = {};
+        productos.forEach(p => {
+            seleccionProducto[p.id] = {
+                talle: p.talles[0] || "Único",
+                color: p.colores[0]?.nombre || "Único"
+            };
+        });
+
+        // Referencias DOM
+        const filtersEl = document.getElementById("category-filters");
+        const gridEl = document.getElementById("productos-grid");
+        const emptyStateEl = document.getElementById("empty-state");
+        const counterEl = document.getElementById("results-counter");
+        const searchInput = document.getElementById("search-input");
+        const onlyAvailToggle = document.getElementById("only-available-toggle");
+        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+
+        const headerCartCount = document.getElementById("header-cart-count");
+        const floatingBar = document.getElementById("floating-cart-bar");
+        const floatingCount = document.getElementById("floating-cart-count");
+        const floatingTotal = document.getElementById("floating-cart-total");
+
+        const cartDrawer = document.getElementById("cart-drawer");
+        const cartBackdrop = document.getElementById("cart-backdrop");
+        const cartPanel = document.getElementById("cart-panel");
+        const cartItemsContainer = document.getElementById("cart-items-container");
+        const cartFooter = document.getElementById("cart-footer");
+        const cartTotalEl = document.getElementById("cart-total");
+        const drawerSubtitle = document.getElementById("drawer-subtitle");
+        const cartNoteInput = document.getElementById("cart-note");
+
+        // Enlace directo de WhatsApp en tarjeta de Horarios y Local
+        const directWaLink = document.getElementById("direct-wa-link");
+        if (directWaLink) {
+            directWaLink.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent("¡Hola MAEVA! Quisiera hacer una consulta sobre horarios y prendas del catálogo.")}`;
+        }
+
+        // Formateador de precio ARS ($48.900)
+        function formatearPrecio(valor) {
+            return "$" + Number(valor || 0).toLocaleString("es-AR");
+        }
+
+        // Generador de imagen placeholder limpia y editorial en estética MAEVA (cuando producto.imagen === "")
+        function obtenerPlaceholderSVG(producto) {
+            const iconosPorCategoria = {
+                "Urbano / Casual": '<path d="M12 6a2 2 0 10-2-2c0 1.2.8 2 2 2v2l8.5 5.2a1.5 1.5 0 01-.8 2.8H4.3a1.5 1.5 0 01-.8-2.8L12 8z"/>',
+                "Noche / Vestidos": '<path d="M9 3l3 3 3-3 2 4-3 4 4 10H6l4-10-3-4 2-4z"/>',
+                "Línea Deportiva": '<path d="M7 4h10l1 6-3 11h-2l-1-8-1 8H9L6 10l1-6z"/>',
+                "Ropa Interior": '<path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.6 3.3 4 7 4c2.1 0 3.9 1.1 5 2.8C13.1 5.1 14.9 4 17 4c3.7 0 6 3.6 4.5 7.3-2 4.5-9.5 9.2-9.5 9.2z"/>',
+                "Jeans": '<path d="M7 3h10l1 18h-4.5L12 10.5 10.5 21H6L7 3zM7 7h10"/>',
+                "Accesorios": '<path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>'
+            };
+
+            const iconPath = iconosPorCategoria[producto.categoria] || iconosPorCategoria["Urbano / Casual"];
+            const acento = producto.disponible ? "#5E0B22" : "#7A6B62";
+            const fondo = producto.disponible ? "#F2E9DD" : "#ECE4DA";
+
+            return `
+                <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none" style="background: radial-gradient(circle at 30% 20%, #FAF5EE 0%, ${fondo} 100%);">
+                    <div class="w-16 h-16 rounded-full bg-cream/90 border border-champagne flex items-center justify-center mb-3" style="color: ${acento};">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            ${iconPath}
+                        </svg>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-olive/80 font-semibold">${producto.categoria}</span>
+                    <span class="font-serif italic text-xs text-burgundyDark/55 mt-1">Foto de prenda próximamente</span>
+                </div>
+            `;
+        }
+
+        // Renderizar chips de categorías
+        function renderFiltros() {
+            filtersEl.innerHTML = CATEGORIAS.map(cat => {
+                const activa = cat === categoriaActiva;
+                return `
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="${activa}"
+                        data-cat="${cat}"
+                        class="shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all border ${
+                            activa
+                                ? "bg-burgundy text-cream border-burgundy shadow-sm"
+                                : "bg-white/75 text-burgundyDark/80 border-champagne hover:border-burgundy/40 hover:text-burgundy"
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+
+            filtersEl.querySelectorAll("button").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    categoriaActiva = btn.dataset.cat;
+                    renderFiltros();
+                    renderProductos();
+                });
+            });
+        }
+
+        // Filtrar y renderizar grilla de productos (con entrada escalonada opcional)
+        function renderProductos(animarEntrada = true) {
+            const termino = busquedaActiva.trim().toLowerCase();
+
+            const filtrados = productos.filter(p => {
+                const coincideCat = categoriaActiva === "Todas" || p.categoria === categoriaActiva;
+                const coincideDisp = !soloDisponibles || p.disponible;
+                const textoBusqueda = `${p.nombre} ${p.categoria} ${p.descripcion} ${p.colores.map(c => c.nombre).join(" ")}`.toLowerCase();
+                const coincideBusq = !termino || textoBusqueda.includes(termino);
+                return coincideCat && coincideDisp && coincideBusq;
+            });
+
+            counterEl.textContent = filtrados.length === 1
+                ? "Mostrando 1 prenda"
+                : `Mostrando ${filtrados.length} prendas`;
+
+            if (filtrados.length === 0) {
+                gridEl.innerHTML = "";
+                emptyStateEl.classList.remove("hidden");
+                return;
+            }
+
+            emptyStateEl.classList.add("hidden");
+
+            gridEl.innerHTML = filtrados.map((p, index) => {
+                const sel = seleccionProducto[p.id];
+                const staggerDelay = Math.min(index * 45, 315);
+                const animacionClase = animarEntrada ? "card-stagger" : "";
+                const animacionEstilo = animarEntrada ? `style="--stagger-delay: ${staggerDelay}ms;"` : "";
+                const imagenHTML = p.imagen
+                    ? `<img src="${p.imagen}" alt="${p.nombre}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${!p.disponible ? 'grayscale opacity-70' : ''}">`
+                    : obtenerPlaceholderSVG(p);
+
+                const tallesHTML = p.talles.map(talle => {
+                    const activo = sel.talle === talle;
+                    return `
+                        <button
+                            type="button"
+                            data-action="select-size"
+                            data-id="${p.id}"
+                            data-value="${talle}"
+                            ${!p.disponible ? "disabled" : ""}
+                            class="min-w-[36px] h-8 px-2.5 rounded-lg text-xs font-medium border transition-colors ${
+                                activo && p.disponible
+                                    ? "bg-burgundy text-cream border-burgundy"
+                                    : "bg-cream/80 text-burgundyDark border-champagne hover:border-burgundy/50"
+                            } ${!p.disponible ? "opacity-50 cursor-not-allowed" : ""}"
+                        >
+                            ${talle}
+                        </button>
+                    `;
+                }).join("");
+
+                const coloresHTML = p.colores.map(color => {
+                    const activo = sel.color === color.nombre;
+                    return `
+                        <button
+                            type="button"
+                            data-action="select-color"
+                            data-id="${p.id}"
+                            data-value="${color.nombre}"
+                            ${!p.disponible ? "disabled" : ""}
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border transition-colors ${
+                                activo && p.disponible
+                                    ? "border-burgundy bg-burgundy/10 text-burgundy font-semibold"
+                                    : "border-champagne bg-cream/70 text-burgundyDark/80 hover:border-burgundy/40"
+                            } ${!p.disponible ? "opacity-50 cursor-not-allowed" : ""}"
+                        >
+                            <span class="w-3 h-3 rounded-full border border-black/15 shrink-0" style="background-color: ${color.hex};"></span>
+                            <span>${color.nombre}</span>
+                        </button>
+                    `;
+                }).join("");
+
+                const consultaAgotadoUrl = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(`¡Hola MAEVA! Vi "${p.nombre}" en el catálogo como agotado. ¿Me avisan si vuelve a ingresar?`)}`;
+
+                return `
+                    <article class="product-card ${animacionClase} group bg-white/80 border border-champagne rounded-2xl overflow-hidden flex flex-col hover:border-burgundy/40 ${!p.disponible ? "opacity-90" : ""}" ${animacionEstilo}>
+                        <!-- Imagen -->
+                        <div class="relative aspect-[4/4.3] bg-cream overflow-hidden border-b border-champagne/70">
+                            ${imagenHTML}
+
+                            <!-- Etiqueta Disponible / Agotado -->
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-semibold ${
+                                p.disponible
+                                    ? "bg-olive text-cream"
+                                    : "bg-burgundyDark/85 text-champagne"
+                            }">
+                                ${p.disponible ? "Disponible" : "Agotado"}
+                            </span>
+
+                            ${p.destacado && p.disponible ? `
+                                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-medium bg-cream/95 text-burgundy border border-champagne">
+                                    ${p.destacado}
+                                </span>
+                            ` : ""}
+                        </div>
+
+                        <!-- Info -->
+                        <div class="p-4 sm:p-5 flex flex-col flex-1">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-olive font-semibold mb-1">${p.categoria}</span>
+
+                            <div class="flex items-start justify-between gap-3 mb-1.5">
+                                <h3 class="font-serif text-lg sm:text-xl text-burgundy leading-snug">${p.nombre}</h3>
+                            </div>
+
+                            <p class="font-sans text-lg font-semibold text-burgundyDark mb-2">${formatearPrecio(p.precio)}</p>
+                            <p class="text-xs text-burgundyDark/75 leading-relaxed mb-4">${p.descripcion}</p>
+
+                            <!-- Selector de Talle -->
+                            <div class="mb-3.5">
+                                <span class="text-[10px] uppercase tracking-widest text-burgundyDark/60 font-semibold block mb-1.5">
+                                    Talle: <strong class="text-burgundy">${sel.talle}</strong>
+                                </span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${tallesHTML}
+                                </div>
+                            </div>
+
+                            <!-- Selector de Color -->
+                            <div class="mb-5">
+                                <span class="text-[10px] uppercase tracking-widest text-burgundyDark/60 font-semibold block mb-1.5">
+                                    Color: <strong class="text-burgundy">${sel.color}</strong>
+                                </span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${coloresHTML}
+                                </div>
+                            </div>
+
+                            <!-- Botón de acción -->
+                            <div class="mt-auto pt-3 border-t border-champagne/70">
+                                ${p.disponible ? `
+                                    <button
+                                        type="button"
+                                        data-action="add-to-cart"
+                                        data-id="${p.id}"
+                                        class="w-full bg-burgundy hover:bg-olive text-cream py-3 px-4 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-colors flex items-center justify-center gap-2"
+                                    >
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                        </svg>
+                                        Agregar al pedido
+                                    </button>
+                                ` : `
+                                    <button
+                                        type="button"
+                                        disabled
+                                        class="w-full bg-champagne/70 text-burgundyDark/55 py-3 px-4 rounded-full text-xs uppercase tracking-[0.16em] font-semibold cursor-not-allowed"
+                                    >
+                                        Sin stock por ahora
+                                    </button>
+                                    <a href="${consultaAgotadoUrl}" target="_blank" rel="noopener noreferrer" class="block text-center text-[11px] text-olive hover:text-burgundy underline mt-2 transition-colors">
+                                        Consultar reposición por WhatsApp
+                                    </a>
+                                `}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Delegación de eventos en la grilla de productos
+        gridEl.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-action]");
+            if (!btn || btn.disabled) return;
+
+            const { action, id, value } = btn.dataset;
+            if (action === "select-size") {
+                seleccionProducto[id].talle = value;
+                renderProductos(false);
+            } else if (action === "select-color") {
+                seleccionProducto[id].color = value;
+                renderProductos(false);
+            } else if (action === "add-to-cart") {
+                agregarAlCarrito(id);
+            }
+        });
+
+        // Lógica de Carrito / Lista de Pedido
+        function cargarCarrito() {
+            try {
+                const guardado = localStorage.getItem(STORAGE_KEY);
+                return guardado ? JSON.parse(guardado) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function guardarCarrito() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(carrito));
+            } catch {
+                // Ignorar si storage está bloqueado
+            }
+        }
+
+        // Animación corta pop/bounce en los contadores de Mi Pedido
+        function animarContadorPedido() {
+            [headerCartCount, floatingCount].forEach(el => {
+                if (!el) return;
+                el.classList.remove("badge-pop");
+                void el.offsetWidth;
+                el.classList.add("badge-pop");
+            });
+        }
+
+        function agregarAlCarrito(productId) {
+            const producto = productos.find(p => p.id === productId);
+            if (!producto || !producto.disponible) return;
+
+            const { talle, color } = seleccionProducto[productId];
+            const colorObj = producto.colores.find(c => c.nombre === color);
+            const itemKey = `${productId}__${talle}__${color}`;
+
+            const existente = carrito.find(item => item.key === itemKey);
+            if (existente) {
+                existente.cantidad += 1;
+            } else {
+                carrito.push({
+                    key: itemKey,
+                    id: producto.id,
+                    nombre: producto.nombre,
+                    precio: producto.precio,
+                    talle,
+                    color,
+                    colorHex: colorObj ? colorObj.hex : "#5E0B22",
+                    cantidad: 1
+                });
+            }
+
+            guardarCarrito();
+            renderCarrito();
+            animarContadorPedido();
+            mostrarToast(`Agregado: ${producto.nombre} (${talle}, ${color})`);
+        }
+
+        function actualizarCantidad(key, delta) {
+            const idx = carrito.findIndex(item => item.key === key);
+            if (idx === -1) return;
+
+            carrito[idx].cantidad += delta;
+            if (carrito[idx].cantidad <= 0) {
+                carrito.splice(idx, 1);
+            }
+
+            guardarCarrito();
+            renderCarrito();
+            if (delta > 0) animarContadorPedido();
+        }
+
+        function eliminarDelCarrito(key) {
+            carrito = carrito.filter(item => item.key !== key);
+            guardarCarrito();
+            renderCarrito();
+        }
+
+        function vaciarCarrito() {
+            carrito = [];
+            guardarCarrito();
+            renderCarrito();
+            mostrarToast("Lista de pedido vaciada");
+        }
+
+        function calcularTotales() {
+            return carrito.reduce(
+                (acc, item) => {
+                    acc.cantidad += item.cantidad;
+                    acc.total += item.precio * item.cantidad;
+                    return acc;
+                },
+                { cantidad: 0, total: 0 }
+            );
+        }
+
+        function renderCarrito() {
+            const { cantidad, total } = calcularTotales();
+
+            headerCartCount.textContent = cantidad;
+            floatingCount.textContent = cantidad;
+            floatingTotal.textContent = formatearPrecio(total);
+            cartTotalEl.textContent = formatearPrecio(total);
+            drawerSubtitle.textContent = cantidad === 1
+                ? "1 prenda seleccionada"
+                : `${cantidad} prendas seleccionadas`;
+
+            // Mostrar u ocultar barra flotante móvil
+            if (cantidad > 0) {
+                floatingBar.classList.remove("hidden");
+                cartFooter.classList.remove("hidden");
+            } else {
+                floatingBar.classList.add("hidden");
+                cartFooter.classList.add("hidden");
+            }
+
+            if (carrito.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-full bg-white border border-champagne flex items-center justify-center text-burgundy/70 mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl text-burgundy mb-1.5">Tu bolsita está vacía</h3>
+                        <p class="text-xs text-burgundyDark/70 max-w-xs leading-relaxed mb-6">
+                            Sumá las prendas que te gusten con su talle y color para enviarnos tu pedido armado por WhatsApp.
+                        </p>
+                        <button type="button" id="empty-explore-btn" class="bg-burgundy hover:bg-olive text-cream px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold transition-colors">
+                            Explorar catálogo
+                        </button>
+                    </div>
+                `;
+                const exploreBtn = document.getElementById("empty-explore-btn");
+                if (exploreBtn) exploreBtn.addEventListener("click", cerrarCarrito);
+                return;
+            }
+
+            cartItemsContainer.innerHTML = carrito.map(item => `
+                <div class="bg-white/85 border border-champagne rounded-2xl p-3.5 flex flex-col gap-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h4 class="font-serif text-base text-burgundy leading-snug">${item.nombre}</h4>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-burgundyDark/75">
+                                <span>Talle: <strong class="text-burgundyDark">${item.talle}</strong></span>
+                                <span class="inline-flex items-center gap-1">
+                                    <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background-color: ${item.colorHex};"></span>
+                                    <strong class="text-burgundyDark">${item.color}</strong>
+                                </span>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            data-cart-action="remove"
+                            data-key="${item.key}"
+                            class="p-1 text-burgundyDark/45 hover:text-burgundy transition-colors"
+                            aria-label="Quitar ${item.nombre}"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-champagne/60">
+                        <div class="inline-flex items-center border border-champagne rounded-full bg-cream">
+                            <button
+                                type="button"
+                                data-cart-action="dec"
+                                data-key="${item.key}"
+                                class="w-7 h-7 flex items-center justify-center text-burgundy hover:bg-champagne/60 rounded-l-full text-sm font-semibold"
+                                aria-label="Restar unidad"
+                            >−</button>
+                            <span class="w-7 text-center text-xs font-semibold text-burgundyDark">${item.cantidad}</span>
+                            <button
+                                type="button"
+                                data-cart-action="inc"
+                                data-key="${item.key}"
+                                class="w-7 h-7 flex items-center justify-center text-burgundy hover:bg-champagne/60 rounded-r-full text-sm font-semibold"
+                                aria-label="Sumar unidad"
+                            >+</button>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-semibold text-burgundyDark">${formatearPrecio(item.precio * item.cantidad)}</span>
+                            ${item.cantidad > 1 ? `<span class="block text-[10px] text-burgundyDark/55">${formatearPrecio(item.precio)} c/u</span>` : ""}
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Eventos dentro del carrito
+        cartItemsContainer.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-cart-action]");
+            if (!btn) return;
+            const { cartAction, key } = btn.dataset;
+            if (cartAction === "inc") actualizarCantidad(key, 1);
+            if (cartAction === "dec") actualizarCantidad(key, -1);
+            if (cartAction === "remove") eliminarDelCarrito(key);
+        });
+
+        // Opciones de entrega
+        document.getElementById("delivery-options").addEventListener("click", (e) => {
+            const btn = e.target.closest(".delivery-opt");
+            if (!btn) return;
+            modalidadEntrega = btn.dataset.delivery;
+            document.querySelectorAll(".delivery-opt").forEach(b => {
+                const activo = b === btn;
+                b.className = `delivery-opt py-1.5 px-2 rounded-lg text-[11px] font-medium border transition-colors ${
+                    activo
+                        ? "border-burgundy bg-burgundy text-cream"
+                        : "border-champagne bg-cream text-burgundyDark hover:border-burgundy/50"
+                }`;
+            });
+        });
+
+        // Construir y abrir enlace de WhatsApp
+        function coordinarPorWhatsApp() {
+            if (carrito.length === 0) return;
+
+            const { total } = calcularTotales();
+            const nota = cartNoteInput.value.trim();
+
+            const lineas = [
+                "¡Hola MAEVA! Quisiera coordinar este pedido del catálogo web:",
+                ""
+            ];
+
+            carrito.forEach(item => {
+                const subtotal = formatearPrecio(item.precio * item.cantidad);
+                lineas.push(`• ${item.cantidad}x ${item.nombre} — Talle: ${item.talle} | Color: ${item.color} (${subtotal})`);
+            });
+
+            lineas.push("");
+            lineas.push(`Entrega: ${modalidadEntrega}`);
+            lineas.push(`Total estimado: ${formatearPrecio(total)}`);
+
+            if (nota) {
+                lineas.push(`Nota: ${nota}`);
+            }
+
+            lineas.push("");
+            lineas.push("¿Me confirman disponibilidad y cómo seguimos? ¡Gracias!");
+
+            const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(lineas.join("\n"))}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // Abrir / Cerrar Drawer
+        function abrirCarrito() {
+            cartDrawer.classList.remove("hidden");
+            cartDrawer.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            requestAnimationFrame(() => {
+                cartBackdrop.classList.remove("opacity-0");
+                cartPanel.classList.remove("translate-x-full");
+            });
+        }
+
+        function cerrarCarrito() {
+            cartBackdrop.classList.add("opacity-0");
+            cartPanel.classList.add("translate-x-full");
+            cartDrawer.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            setTimeout(() => {
+                cartDrawer.classList.add("hidden");
+            }, 260);
+        }
+
+        // Toast helper
+        let toastTimer;
+        function mostrarToast(texto) {
+            const toast = document.getElementById("toast");
+            const msg = document.getElementById("toast-message");
+            msg.textContent = texto;
+            toast.classList.remove("hidden");
+            toast.classList.add("toast-active");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("toast-active");
+            }, 2400);
+        }
+
+        // Listeners generales
+        document.getElementById("open-cart-btn").addEventListener("click", abrirCarrito);
+        document.getElementById("floating-cart-btn").addEventListener("click", abrirCarrito);
+        document.getElementById("close-cart-btn").addEventListener("click", cerrarCarrito);
+        cartBackdrop.addEventListener("click", cerrarCarrito);
+        document.getElementById("whatsapp-checkout-btn").addEventListener("click", coordinarPorWhatsApp);
+        document.getElementById("clear-cart-btn").addEventListener("click", vaciarCarrito);
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !cartDrawer.classList.contains("hidden")) {
+                cerrarCarrito();
+            }
+        });
+
+        searchInput.addEventListener("input", (e) => {
+            busquedaActiva = e.target.value;
+            renderProductos();
+        });
+
+        onlyAvailToggle.addEventListener("change", (e) => {
+            soloDisponibles = e.target.checked;
+            renderProductos();
+        });
+
+        resetFiltersBtn.addEventListener("click", () => {
+            categoriaActiva = "Todas";
+            busquedaActiva = "";
+            soloDisponibles = false;
+            searchInput.value = "";
+            onlyAvailToggle.checked = false;
+            renderFiltros();
+            renderProductos();
+        });
+
+        // Mobile Nav Toggle
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+        mobileMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+            });
+        });
+
+        // Scroll Reveal nativo con IntersectionObserver
+        function iniciarScrollReveal() {
+            const elementos = document.querySelectorAll(".reveal");
+            if (!elementos.length) return;
+
+            const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduceMotion || !("IntersectionObserver" in window)) {
+                elementos.forEach(el => el.classList.add("is-visible"));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -36px 0px"
+            });
+
+            elementos.forEach(el => observer.observe(el));
+        }
+
+        // Inicialización
+        renderFiltros();
+        renderProductos(true);
+        renderCarrito();
+        iniciarScrollReveal();
+    </script>
+</body>
+</html>

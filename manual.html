@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAEVA — Manual de Identidad de Marca</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (Display/Curvy organic), Playfair Display (Editorial Serif), Montserrat (Clean UI Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#5E0B22',
+                        burgundyDark: '#3A0715',
+                        olive: '#4A4D16',
+                        cream: '#F7F1E8',
+                        champagne: '#E8DCCB',
+                        terracotta: '#C27B66',
+                    },
+                    fontFamily: {
+                        display: ['"Fraunces"', 'serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Silk-inspired subtle gradient for the Hero */
+        .hero-silk {
+            background: radial-gradient(circle at 20% 20%, rgba(115, 22, 48, 0.85) 0%, #5E0B22 45%, #3A0715 100%);
+        }
+        /* Subtle organic curvy styling for typography specimen */
+        .maeva-wordmark {
+            font-family: 'Fraunces', serif;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            font-variation-settings: "SOFT" 100, "WONK" 1;
+        }
+        /* Color tint filters for original transparent black logo.png (preserves exact pixels & proportions) */
+        .logo-cream {
+            filter: brightness(0) saturate(100%) invert(97%) sepia(12%) saturate(269%) hue-rotate(343deg) brightness(102%) contrast(94%);
+        }
+        .logo-burgundy {
+            filter: brightness(0) saturate(100%) invert(11%) sepia(65%) saturate(4701%) hue-rotate(331deg) brightness(79%) contrast(103%);
+        }
+        .logo-olive {
+            filter: brightness(0) saturate(100%) invert(26%) sepia(35%) saturate(1589%) hue-rotate(25deg) brightness(93%) contrast(94%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F1E8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C2B29F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5E0B22;
+        }
+        /* Toast animation */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-active {
+            animation: slideUp 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-cream text-burgundyDark font-sans antialiased selection:bg-burgundy selection:text-cream overflow-x-hidden">
+
+    <!-- Toast Notification for Copy Actions -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-burgundyDark text-cream px-5 py-3 rounded-full text-sm font-medium tracking-wide border border-champagne/30 flex items-center gap-2">
+        <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message">¡Código copiado!</span>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-champagne">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center py-2 px-1 group shrink-0" aria-label="MAEVA Inicio">
+                <img src="logo.png" alt="MAEVA" class="h-10 sm:h-12 w-auto object-contain logo-burgundy transition-transform duration-300 group-hover:scale-105">
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-4 lg:gap-6 text-xs font-medium uppercase tracking-widest text-burgundyDark/80">
+                <a href="#esencia" class="hover:text-burgundy transition-colors py-1 whitespace-nowrap">Esencia</a>
+                <a href="#logo" class="hover:text-burgundy transition-colors py-1 whitespace-nowrap">Logotipo</a>
+                <a href="#colores" class="hover:text-burgundy transition-colors py-1 whitespace-nowrap">Colores</a>
+                <a href="#tipografia" class="hover:text-burgundy transition-colors py-1 whitespace-nowrap">Tipografía</a>
+                <a href="#visual" class="hover:text-burgundy transition-colors py-1 whitespace-nowrap">Visual</a>
+                <a href="#aplicaciones" class="hover:text-burgundy transition-colors py-1 whitespace-nowrap">Aplicaciones</a>
+                <a href="index.html" class="inline-flex items-center gap-1.5 bg-burgundy hover:bg-olive text-cream px-4 py-2.5 rounded-full text-[11px] font-semibold tracking-widest transition-colors whitespace-nowrap shrink-0">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    Catálogo Web
+                </a>
+            </nav>
+
+            <!-- Mobile Actions: Direct Catalog Shortcut + Menu Button -->
+            <div class="flex md:hidden items-center gap-2">
+                <a href="index.html" class="inline-flex items-center gap-1.5 bg-burgundy text-cream px-3.5 py-2 rounded-full text-[10px] font-semibold uppercase tracking-widest">
+                    Catálogo
+                </a>
+                <button id="mobile-menu-btn" class="p-2 text-burgundy rounded-lg hover:bg-champagne/50" aria-label="Abrir menú">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-champagne px-4 pb-5 pt-2 space-y-1.5 text-xs font-medium uppercase tracking-widest">
+            <a href="#esencia" class="block py-2.5 px-3 rounded-lg hover:bg-champagne/50">01. Esencia</a>
+            <a href="#logo" class="block py-2.5 px-3 rounded-lg hover:bg-champagne/50">02. Logotipo</a>
+            <a href="#colores" class="block py-2.5 px-3 rounded-lg hover:bg-champagne/50">03. Colores</a>
+            <a href="#tipografia" class="block py-2.5 px-3 rounded-lg hover:bg-champagne/50">04. Tipografía</a>
+            <a href="#visual" class="block py-2.5 px-3 rounded-lg hover:bg-champagne/50">05. Visual</a>
+            <a href="#aplicaciones" class="block py-2.5 px-3 rounded-lg hover:bg-champagne/50">06. Aplicaciones</a>
+            <div class="pt-2 border-t border-champagne">
+                <a href="index.html" class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-burgundy text-cream font-semibold hover:bg-olive transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    Ir al Catálogo Web
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Portada -->
+    <section id="top" class="hero-silk text-cream min-h-[82vh] flex items-center justify-center relative overflow-hidden px-4 py-20">
+        <!-- Subtle decorative background watermark using original logo -->
+        <img src="logo.png" alt="" aria-hidden="true" class="w-[420px] sm:w-[560px] h-auto object-contain logo-cream opacity-[0.05] absolute -right-16 -bottom-10 pointer-events-none select-none">
+
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-champagne/90 mb-8 font-medium">
+                Manual de Identidad de Marca · Edición Lanzamiento 2027
+            </p>
+
+            <!-- Brand Mark Hero (Original Logo Image) -->
+            <div class="flex flex-col items-center justify-center mb-8">
+                <h1 class="sr-only">MAEVA — Manual de Identidad de Marca</h1>
+                <div class="px-6 py-4 sm:px-8 sm:py-5 flex items-center justify-center">
+                    <img src="logo.png" alt="MAEVA — Logotipo oficial" class="w-56 sm:w-72 md:w-80 h-auto object-contain logo-cream mx-auto">
+                </div>
+                <div class="flex items-center gap-4 w-56 sm:w-72 my-4 opacity-70">
+                    <span class="h-px flex-1 bg-champagne"></span>
+                    <svg class="w-3 h-3 text-champagne" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+                    </svg>
+                    <span class="h-px flex-1 bg-champagne"></span>
+                </div>
+                <p class="font-serif italic text-xl sm:text-2xl text-champagne font-normal">
+                    Ropa, accesorios y más
+                </p>
+            </div>
+
+            <p class="text-sm sm:text-base text-cream/80 max-w-xl mx-auto leading-relaxed mb-10 font-light">
+                Guía oficial de estilo visual, voz, color y aplicaciones digitales para la nueva etapa de <strong class="font-medium text-cream">Joyas de Seda</strong>, ahora convertida en <strong class="font-medium text-cream">MAEVA</strong>.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <a href="#esencia" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cream text-burgundy px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold hover:bg-champagne transition-colors">
+                    Explorar Manual
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+                <a href="index.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent border border-champagne/60 text-cream px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold hover:bg-cream/10 transition-colors">
+                    Ver Catálogo Web
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-champagne">
+
+        <!-- 01. ESENCIA DE MARCA -->
+        <section id="esencia" class="py-20 sm:py-24 scroll-mt-20">
+            <div class="mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-olive font-semibold block mb-2">01. Esencia de Marca</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-burgundy">Nueva etapa, misma esencia</h2>
+            </div>
+
+            <!-- Transition Story -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+                <div class="lg:col-span-7 bg-white/60 border border-champagne rounded-2xl p-8 sm:p-10">
+                    <h3 class="font-serif text-2xl text-burgundy mb-4">De Joyas de Seda a MAEVA</h3>
+                    <p class="text-sm sm:text-base text-burgundyDark/85 leading-relaxed mb-4">
+                        <em class="font-serif text-burgundy">Joyas de Seda se transforma en MAEVA</em> — una evolución natural que refleja el crecimiento del proyecto impulsado por <strong>Adri y Diego</strong>.
+                    </p>
+                    <p class="text-sm sm:text-base text-burgundyDark/85 leading-relaxed">
+                        La mariposa representa ese cambio: la delicadeza y cercanía de siempre, ahora con una identidad visual más madura, cálida y ordenada. Una marca pensada para acompañar a cada mujer en su día a día y en sus momentos especiales.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 bg-burgundy text-cream rounded-2xl p-8 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-champagne/80 block mb-3">Manifiesto</span>
+                        <p class="font-serif italic text-xl sm:text-2xl leading-snug text-cream">
+                            “Una marca pensada para vos, donde la moda se siente cercana, real y en cada detalle.”
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-cream/20 flex items-center justify-between text-xs uppercase tracking-widest text-champagne">
+                        <span>Adri & Diego</span>
+                        <span>Est. MAEVA 2027</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Pilares de Marca (Unified Monoline Icons) -->
+            <div class="mb-16">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-burgundy/70 font-semibold mb-6">Los 4 Pilares de Marca</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Pillar 1: Hanger -->
+                    <div class="bg-white/60 border border-champagne rounded-2xl p-6 hover:border-burgundy/40 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-cream border border-champagne flex items-center justify-center text-burgundy mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M12 6a2 2 0 10-2-2c0 1.2.8 2 2 2v2l8.5 5.2a1.5 1.5 0 01-.8 2.8H4.3a1.5 1.5 0 01-.8-2.8L12 8z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-xl text-burgundy mb-1">Moda</h4>
+                        <p class="text-xs uppercase tracking-wider text-olive font-medium mb-2">para vos</p>
+                        <p class="text-xs text-burgundyDark/75 leading-relaxed">Prendas actuales, versátiles y pensadas para cuerpos y estilos reales.</p>
+                    </div>
+
+                    <!-- Pillar 2: Diamond -->
+                    <div class="bg-white/60 border border-champagne rounded-2xl p-6 hover:border-burgundy/40 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-cream border border-champagne flex items-center justify-center text-burgundy mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M6 3h12l4 6-10 12L2 9l4-6z"/>
+                                <path d="M2 9h20M10 3l-2 6 4 12 4-12-2-6"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-xl text-burgundy mb-1">Calidad</h4>
+                        <p class="text-xs uppercase tracking-wider text-olive font-medium mb-2">que se siente</p>
+                        <p class="text-xs text-burgundyDark/75 leading-relaxed">Telas seleccionadas, buenas terminaciones y prendas que duran en el tiempo.</p>
+                    </div>
+
+                    <!-- Pillar 3: Heart -->
+                    <div class="bg-white/60 border border-champagne rounded-2xl p-6 hover:border-burgundy/40 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-cream border border-champagne flex items-center justify-center text-burgundy mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.6 3.3 4 7 4c2.1 0 3.9 1.1 5 2.8C13.1 5.1 14.9 4 17 4c3.7 0 6 3.6 4.5 7.3-2 4.5-9.5 9.2-9.5 9.2z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-xl text-burgundy mb-1">Estilo</h4>
+                        <p class="text-xs uppercase tracking-wider text-olive font-medium mb-2">en cada detalle</p>
+                        <p class="text-xs text-burgundyDark/75 leading-relaxed">Desde el armado de cada look hasta el packaging y la atención personalizada.</p>
+                    </div>
+
+                    <!-- Pillar 4: Butterfly (monoline) -->
+                    <div class="bg-white/60 border border-champagne rounded-2xl p-6 hover:border-burgundy/40 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-cream border border-champagne flex items-center justify-center text-burgundy mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M12 8v10"/>
+                                <path d="M12 8c-2-4-8-5-9-1s3 6 5 7c-2 2-3 5-1 6 3 1 5-2 5-5"/>
+                                <path d="M12 8c2-4 8-5 9-1s-3 6-5 7c2 2 3 5 1 6-3 1-5-2-5-5"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-xl text-burgundy mb-1">Siempre</h4>
+                        <p class="text-xs uppercase tracking-wider text-olive font-medium mb-2">con vos</p>
+                        <p class="text-xs text-burgundyDark/75 leading-relaxed">Asesoramiento real por WhatsApp y en el local, acompañando cada elección.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tono de Voz -->
+            <div>
+                <h3 class="text-xs uppercase tracking-[0.2em] text-burgundy/70 font-semibold mb-6">Tono de Voz · Cercano, cálido, asesor y moderno</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white/60 border border-olive/30 rounded-2xl p-6 sm:p-8">
+                        <div class="flex items-center gap-2 text-olive font-semibold text-xs uppercase tracking-widest mb-4">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Sí decimos
+                        </div>
+                        <ul class="space-y-3 text-sm text-burgundyDark/85">
+                            <li class="flex gap-2.5"><span class="text-olive">•</span> “¡Hola! Contanos qué talle usás y te pasamos las medidas exactas para que elijas tranquila.”</li>
+                            <li class="flex gap-2.5"><span class="text-olive">•</span> “Este ingreso queda divino tanto con zapatillas como para una salida de noche.”</li>
+                            <li class="flex gap-2.5"><span class="text-olive">•</span> “Antes éramos Joyas de Seda, hoy damos este paso como MAEVA con la misma atención de siempre.”</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white/60 border border-burgundy/25 rounded-2xl p-6 sm:p-8">
+                        <div class="flex items-center gap-2 text-burgundy font-semibold text-xs uppercase tracking-widest mb-4">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                            No decimos
+                        </div>
+                        <ul class="space-y-3 text-sm text-burgundyDark/75">
+                            <li class="flex gap-2.5"><span class="text-burgundy">•</span> “Precio por privado” o respuestas frías y automáticas sin asesorar.</li>
+                            <li class="flex gap-2.5"><span class="text-burgundy">•</span> Frases gritadas en mayúsculas sostenidas como “¡¡ÚLTIMA OPORTUNIDAD COMPRÁ YA!!”.</li>
+                            <li class="flex gap-2.5"><span class="text-burgundy">•</span> Términos excesivamente técnicos o impersonales que alejen a la clienta.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. LOGOTIPO & VARIANTES -->
+        <section id="logo" class="py-20 sm:py-24 scroll-mt-20">
+            <div class="mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-olive font-semibold block mb-2">02. Logotipo & Variantes</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-burgundy">Símbolo de identidad</h2>
+                <p class="text-sm sm:text-base text-burgundyDark/80 max-w-2xl mt-4 leading-relaxed">
+                    El logotipo original combina la palabra <strong>MAEVA</strong> en tipografía orgánica con curvas suaves y el isotipo de la mariposa. Debe aplicarse siempre respetando su trazado, proporciones y margen libre originales.
+                </p>
+            </div>
+
+            <!-- 3 Official Colorways using Original Logo -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                <!-- Variant 1: Principal -->
+                <div class="rounded-2xl overflow-hidden border border-champagne">
+                    <div class="bg-burgundy h-64 flex items-center justify-center p-10">
+                        <img src="logo.png" alt="MAEVA — Versión Principal Crema sobre Borgoña" class="w-44 sm:w-48 max-w-full max-h-full h-auto object-contain logo-cream">
+                    </div>
+                    <div class="bg-white/70 p-4 text-xs flex justify-between items-center">
+                        <span class="font-semibold text-burgundy">Versión Principal</span>
+                        <span class="text-burgundyDark/60">Crema sobre Borgoña</span>
+                    </div>
+                </div>
+
+                <!-- Variant 2: Alternativa Verde Oliva -->
+                <div class="rounded-2xl overflow-hidden border border-champagne">
+                    <div class="bg-olive h-64 flex items-center justify-center p-10">
+                        <img src="logo.png" alt="MAEVA — Versión Alternativa Crema sobre Oliva" class="w-44 sm:w-48 max-w-full max-h-full h-auto object-contain logo-cream">
+                    </div>
+                    <div class="bg-white/70 p-4 text-xs flex justify-between items-center">
+                        <span class="font-semibold text-olive">Versión Alternativa</span>
+                        <span class="text-burgundyDark/60">Crema sobre Oliva</span>
+                    </div>
+                </div>
+
+                <!-- Variant 3: Positivo sobre Crema -->
+                <div class="rounded-2xl overflow-hidden border border-champagne">
+                    <div class="bg-cream h-64 flex items-center justify-center p-10">
+                        <img src="logo.png" alt="MAEVA — Versión Positiva Borgoña sobre Crema" class="w-44 sm:w-48 max-w-full max-h-full h-auto object-contain logo-burgundy">
+                    </div>
+                    <div class="bg-white/70 p-4 text-xs flex justify-between items-center">
+                        <span class="font-semibold text-burgundy">Versión Clara</span>
+                        <span class="text-burgundyDark/60">Borgoña sobre Crema</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Área de Respeto & Usos Correctos/Incorrectos -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+                <div class="bg-white/60 border border-champagne rounded-2xl p-8 flex flex-col items-center justify-center">
+                    <span class="text-xs uppercase tracking-widest text-olive font-semibold mb-6 self-start">Área de Protección (Margen Mínimo)</span>
+                    <div class="border-2 border-dashed border-terracotta p-8 sm:p-10 relative bg-cream rounded-xl">
+                        <span class="absolute top-1.5 left-1/2 -translate-x-1/2 text-[10px] font-mono text-terracotta font-semibold">X</span>
+                        <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[10px] font-mono text-terracotta font-semibold">X</span>
+                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-terracotta font-semibold">X</span>
+                        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-terracotta font-semibold">X</span>
+                        <div class="border border-burgundy/25 px-6 py-4 bg-white/80 rounded flex items-center justify-center">
+                            <img src="logo.png" alt="MAEVA con margen mínimo de respeto" class="w-36 sm:w-44 h-auto object-contain logo-burgundy">
+                        </div>
+                    </div>
+                    <p class="text-xs text-burgundyDark/75 text-center mt-5 max-w-sm">
+                        Respetar siempre un espacio libre equivalente a la altura de la letra <strong>“E” (X)</strong> alrededor del logo para evitar que se sature con bordes o textos.
+                    </p>
+                </div>
+
+                <!-- Do's & Don'ts -->
+                <div class="bg-white/60 border border-champagne rounded-2xl p-8">
+                    <span class="text-xs uppercase tracking-widest text-olive font-semibold mb-6 block">Usos Correctos e Incorrectos</span>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border border-olive/30 rounded-xl p-4 bg-cream/80 text-center">
+                            <div class="h-16 flex items-center justify-center px-2">
+                                <img src="logo.png" alt="Uso correcto con buen contraste" class="h-12 w-auto object-contain logo-burgundy">
+                            </div>
+                            <p class="text-[11px] font-medium text-olive mt-2">✓ Buen contraste</p>
+                        </div>
+                        <div class="border border-burgundy/30 rounded-xl p-4 bg-terracotta/35 text-center">
+                            <div class="h-16 flex items-center justify-center px-2">
+                                <img src="logo.png" alt="Ejemplo incorrecto de bajo contraste" class="h-12 w-auto object-contain logo-cream opacity-45">
+                            </div>
+                            <p class="text-[11px] font-medium text-burgundy mt-2">✕ Bajo contraste</p>
+                        </div>
+                        <div class="border border-burgundy/30 rounded-xl p-4 bg-cream/60 text-center">
+                            <div class="h-16 flex items-center justify-center px-2">
+                                <img src="logo.png" alt="Ejemplo incorrecto con sombras pesadas" class="h-12 w-auto object-contain logo-burgundy drop-shadow-[0_6px_4px_rgba(0,0,0,0.55)]">
+                            </div>
+                            <p class="text-[11px] font-medium text-burgundy mt-2">✕ Sin sombras pesadas</p>
+                        </div>
+                        <div class="border border-burgundy/30 rounded-xl p-4 bg-cream/60 text-center">
+                            <div class="h-16 flex items-center justify-center overflow-hidden border border-burgundy/25 rounded bg-white/60">
+                                <img src="logo.png" alt="Ejemplo incorrecto sin margen de respeto" class="h-16 w-auto object-contain logo-olive">
+                            </div>
+                            <p class="text-[11px] font-medium text-burgundy mt-2">✕ Sin margen libre</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. PALETA CROMÁTICA -->
+        <section id="colores" class="py-20 sm:py-24 scroll-mt-20">
+            <div class="mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-olive font-semibold block mb-2">03. Paleta Cromática</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-burgundy">Colores oficiales</h2>
+                <p class="text-sm sm:text-base text-burgundyDark/80 max-w-2xl mt-4 leading-relaxed">
+                    Una paleta cálida, femenina y con identidad propia que nos diferencia del típico rosa y beige. Hacé clic en cualquier tarjeta para copiar el código HEX.
+                </p>
+            </div>
+
+            <!-- Interactive Swatches Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14" id="palette-grid">
+                <!-- Swatches generated by JS for clean click-to-copy handling -->
+            </div>
+
+            <!-- 60-30-10 Proportion Bar -->
+            <div class="bg-white/60 border border-champagne rounded-2xl p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <h3 class="text-xs uppercase tracking-[0.2em] text-burgundy font-semibold">Regla de Proporción 60 · 30 · 10</h3>
+                    <span class="text-xs text-burgundyDark/65">Equilibrio visual recomendado para feed y web</span>
+                </div>
+                <div class="h-12 w-full rounded-xl overflow-hidden flex border border-champagne">
+                    <div class="bg-cream text-burgundyDark w-[60%] flex items-center justify-center text-xs font-semibold">60% Crema Seda</div>
+                    <div class="bg-burgundy text-cream w-[30%] flex items-center justify-center text-xs font-semibold">30% Borgoña</div>
+                    <div class="bg-olive text-cream w-[10%] flex items-center justify-center text-xs font-semibold">10%</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5 text-xs text-burgundyDark/80">
+                    <div><strong class="text-burgundyDark">60% Dominante:</strong> Fondos limpios, espacios en blanco y aire visual.</div>
+                    <div><strong class="text-burgundy">30% Secundario:</strong> Titulares, botones principales, encabezados y bolsas.</div>
+                    <div><strong class="text-olive">10% Acento:</strong> Etiquetas, subtítulos sutiles y detalles orgánicos.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. TIPOGRAFÍA -->
+        <section id="tipografia" class="py-20 sm:py-24 scroll-mt-20">
+            <div class="mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-olive font-semibold block mb-2">04. Tipografía</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-burgundy">Sistema tipográfico</h2>
+                <p class="text-sm sm:text-base text-burgundyDark/80 max-w-2xl mt-4 leading-relaxed">
+                    Para lograr un feed editorial y ordenado, usamos un sistema claro de tres niveles: el trazado orgánico exclusivo del logotipo, serif elegante para títulos y sans-serif limpia para textos.
+                </p>
+            </div>
+
+            <!-- Font Families Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white/60 border border-champagne rounded-2xl p-7">
+                    <span class="text-[10px] uppercase tracking-widest text-olive font-semibold">01 · Logotipo Original</span>
+                    <div class="mt-4 mb-3 flex items-center justify-start">
+                        <img src="logo.png" alt="Logotipo original MAEVA" class="h-12 w-auto object-contain logo-burgundy">
+                    </div>
+                    <p class="text-xs text-burgundyDark/75 mb-4">Trazado curvo y orgánico propio de la marca. Uso exclusivo mediante el archivo oficial del logotipo.</p>
+                    <div class="text-xs font-sans uppercase tracking-widest text-burgundy/70 border-t border-champagne pt-3">Archivo oficial · logo.png</div>
+                </div>
+
+                <div class="bg-white/60 border border-champagne rounded-2xl p-7">
+                    <span class="text-[10px] uppercase tracking-widest text-olive font-semibold">02 · Títulos Editoriales</span>
+                    <h3 class="font-serif text-4xl text-burgundy mt-3 mb-2">Playfair Display</h3>
+                    <p class="text-xs text-burgundyDark/75 mb-4">Ideal para portadas de reels, placas informativas, frases destacadas y encabezados de la web.</p>
+                    <div class="text-lg font-serif italic text-burgundy/80 border-t border-champagne pt-3">Aa Bb Cc · Ropa & Estilo</div>
+                </div>
+
+                <div class="bg-white/60 border border-champagne rounded-2xl p-7">
+                    <span class="text-[10px] uppercase tracking-widest text-olive font-semibold">03 · Cuerpo y UI</span>
+                    <h3 class="font-sans font-medium text-3xl text-burgundy mt-4 mb-2">Montserrat</h3>
+                    <p class="text-xs text-burgundyDark/75 mb-4">Legible en tamaños pequeños. Se usa en descripciones, precios, talles, botones y menús.</p>
+                    <div class="text-sm font-sans tracking-widest uppercase text-burgundy/80 border-t border-champagne pt-3">AA BB CC 123456</div>
+                </div>
+            </div>
+
+            <!-- Interactive Typography Tester -->
+            <div class="bg-burgundy text-cream rounded-2xl p-8 sm:p-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-champagne/80 block mb-1">Probador Interactivo</span>
+                        <h3 class="font-serif text-2xl">Probá tu texto con la voz visual de MAEVA</h3>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="typo-input" 
+                        value="Nueva temporada en MAEVA" 
+                        placeholder="Escribí un título..." 
+                        class="bg-cream/10 border border-cream/30 text-cream placeholder:text-cream/50 px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-champagne w-full sm:w-72"
+                    >
+                </div>
+
+                <div class="space-y-6 pt-6 border-t border-cream/20">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-widest text-champagne/70 block mb-1">Título Serif (Playfair Display)</span>
+                        <p id="preview-title" class="font-serif text-3xl sm:text-5xl text-cream break-words">Nueva temporada en MAEVA</p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-widest text-champagne/70 block mb-1">Subtítulo / Etiqueta (Montserrat)</span>
+                        <p id="preview-subtitle" class="font-sans text-xs sm:text-sm uppercase tracking-[0.25em] text-champagne break-words">Nueva temporada en MAEVA</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. UNIVERSO VISUAL & ICONOGRAFÍA -->
+        <section id="visual" class="py-20 sm:py-24 scroll-mt-20">
+            <div class="mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-olive font-semibold block mb-2">05. Universo Visual & Iconografía</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-burgundy">Dirección de arte</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white/60 border border-champagne rounded-2xl p-7">
+                    <div class="w-10 h-10 rounded-full bg-champagne/60 flex items-center justify-center text-burgundy mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-2">Fotografía</h3>
+                    <p class="text-xs sm:text-sm text-burgundyDark/80 leading-relaxed">
+                        Priorizar <strong>luz natural cálida</strong> y fondos neutros o limpios. Las prendas son las protagonistas: evitar filtros saturados o stickers superpuestos sobre la ropa.
+                    </p>
+                </div>
+
+                <div class="bg-white/60 border border-champagne rounded-2xl p-7">
+                    <div class="w-10 h-10 rounded-full bg-champagne/60 flex items-center justify-center text-burgundy mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-2">Fondos y Texturas</h3>
+                    <p class="text-xs sm:text-sm text-burgundyDark/80 leading-relaxed">
+                        Alternar entre <strong>colores planos</strong> (#F7F1E8, #5E0B22, #4A4D16) y texturas suaves de seda. Elegir un solo recurso por placa y eliminar sombras pesadas.
+                    </p>
+                </div>
+
+                <div class="bg-white/60 border border-champagne rounded-2xl p-7">
+                    <div class="w-10 h-10 rounded-full bg-champagne/60 flex items-center justify-center text-burgundy mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-2">Iconografía Monoline</h3>
+                    <p class="text-xs sm:text-sm text-burgundyDark/80 leading-relaxed">
+                        Todos los íconos (envíos, talles, destacadas, pilares) comparten el mismo estilo: <strong>línea fina uniforme</strong> (1.5px) sin rellenos mezclados.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. APLICACIONES DIGITALES -->
+        <section id="aplicaciones" class="py-20 sm:py-24 scroll-mt-20">
+            <div class="mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-olive font-semibold block mb-2">06. Aplicaciones Digitales</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-burgundy">MAEVA en la práctica</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Instagram Mockup -->
+                <div class="lg:col-span-7 bg-white border border-champagne rounded-3xl p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-champagne/70">
+                        <span class="text-xs font-semibold text-burgundy">@maeva.indumentaria</span>
+                        <span class="text-[10px] uppercase tracking-widest text-olive">Vista previa Instagram</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
+                        <!-- Profile Pic with Original Logo -->
+                        <div class="w-24 h-24 rounded-full bg-burgundy flex items-center justify-center shrink-0 border-2 border-champagne p-3.5">
+                            <img src="logo.png" alt="Avatar MAEVA" class="w-full h-auto object-contain logo-cream">
+                        </div>
+
+                        <!-- Bio -->
+                        <div class="text-center sm:text-left">
+                            <h4 class="font-semibold text-sm text-burgundyDark mb-1">MAEVA | Ropa de mujer & accesorios</h4>
+                            <p class="text-xs text-burgundyDark/80 leading-relaxed mb-2">
+                                ✨ Antes <em>Joyas de Seda</em> — nueva etapa, misma esencia<br>
+                                🛍️ Mirá el catálogo completo y stock disponible 👇<br>
+                                📍 Envíos a todo el país · Atención personalizada
+                            </p>
+                            <a href="index.html" class="text-xs font-medium text-burgundy underline hover:text-olive transition-colors">Ver catálogo web MAEVA →</a>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Covers -->
+                    <div class="flex items-center justify-between sm:justify-start gap-4 overflow-x-auto pb-2 pt-2">
+                        <div class="flex flex-col items-center gap-1.5 shrink-0">
+                            <div class="w-14 h-14 rounded-full bg-burgundy text-cream flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            </div>
+                            <span class="text-[10px] text-burgundyDark/80">Nosotros</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1.5 shrink-0">
+                            <div class="w-14 h-14 rounded-full bg-olive text-cream flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                            </div>
+                            <span class="text-[10px] text-burgundyDark/80">Envíos</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1.5 shrink-0">
+                            <div class="w-14 h-14 rounded-full bg-cream border border-burgundy/40 text-burgundy flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            </div>
+                            <span class="text-[10px] text-burgundyDark/80">Ustedes</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1.5 shrink-0">
+                            <div class="w-14 h-14 rounded-full bg-burgundy text-cream flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <span class="text-[10px] text-burgundyDark/80">Local</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tag & Catalog CTA Mockups -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Clothing Tag Mockup with Original Logo -->
+                    <div class="bg-champagne/40 border border-champagne rounded-3xl p-6 flex items-center justify-center">
+                        <div class="bg-cream border border-burgundy/20 w-48 h-64 rounded-lg p-5 flex flex-col items-center justify-between text-center relative">
+                            <div class="w-3 h-3 rounded-full bg-champagne border border-burgundy/30"></div>
+                            <div class="px-2 flex flex-col items-center">
+                                <img src="logo.png" alt="Etiqueta MAEVA" class="w-28 h-auto object-contain logo-burgundy mx-auto mb-3">
+                                <p class="font-serif italic text-[11px] text-olive">Ropa & Accesorios</p>
+                            </div>
+                            <p class="text-[9px] uppercase tracking-widest text-burgundyDark/60 border-t border-champagne w-full pt-2">
+                                Gracias por elegirnos
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Direct Link to Web Catalog -->
+                    <div class="bg-white border border-champagne rounded-2xl p-6">
+                        <span class="text-[10px] uppercase tracking-widest text-olive font-semibold block mb-3">Web Catálogo con cierre por WhatsApp</span>
+                        <a href="index.html" class="w-full bg-olive hover:bg-burgundy text-cream py-3.5 px-5 rounded-full text-xs uppercase tracking-widest font-semibold transition-colors flex items-center justify-center gap-2.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                            Abrir Catálogo Web
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-burgundyDark text-cream/80 py-14 px-4 text-center border-t border-burgundy">
+        <div class="max-w-4xl mx-auto flex flex-col items-center">
+            <img src="logo.png" alt="MAEVA" class="h-12 sm:h-14 w-auto object-contain logo-cream mb-4">
+            <p class="text-xs uppercase tracking-[0.25em] text-champagne/80 mb-5">
+                MAEVA · Manual de Marca · Desarrollado para el rebranding 2027
+            </p>
+            <a href="index.html" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-champagne hover:text-cream border-b border-champagne/40 pb-1 transition-colors">
+                Ir al Catálogo Web →
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Color Palette Data
+        const brandColors = [
+            { name: 'Borgoña Principal', hex: '#5E0B22', rgb: '94, 11, 34', cmyk: '25, 95, 65, 50', role: 'Color primario, logotipo principal y botones.', dark: true },
+            { name: 'Verde Oliva', hex: '#4A4D16', rgb: '74, 77, 22', cmyk: '45, 30, 95, 60', role: 'Color secundario orgánico, subtítulos y acentos.', dark: true },
+            { name: 'Crema Seda', hex: '#F7F1E8', rgb: '247, 241, 232', cmyk: '2, 4, 8, 0', role: 'Fondo principal limpio y texto sobre colores oscuros.', dark: false },
+            { name: 'Champagne', hex: '#E8DCCB', rgb: '232, 220, 203', cmyk: '8, 12, 20, 0', role: 'Bordes sutiles, tarjetas y detalles suaves.', dark: false },
+            { name: 'Vino Oscuro', hex: '#3A0715', rgb: '58, 7, 21', cmyk: '35, 95, 65, 70', role: 'Textos de alto contraste y pie de página.', dark: true },
+            { name: 'Terracota Suave', hex: '#C27B66', rgb: '194, 123, 102', cmyk: '18, 55, 58, 8', role: 'Acento opcional cálido para detalles puntuales.', dark: true }
+        ];
+
+        // Render Color Cards
+        const paletteGrid = document.getElementById('palette-grid');
+        brandColors.forEach(c => {
+            const card = document.createElement('button');
+            card.className = 'text-left rounded-2xl overflow-hidden border border-champagne bg-white/70 hover:border-burgundy/50 transition-all group focus:outline-none';
+            card.onclick = () => copyHex(c.hex, c.name);
+            card.innerHTML = `
+                <div class="h-32 w-full flex items-end justify-between p-4" style="background-color: ${c.hex};">
+                    <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-full ${c.dark ? 'bg-cream/20 text-cream' : 'bg-burgundy/10 text-burgundy'}">${c.hex}</span>
+                    <span class="text-[11px] uppercase tracking-wider font-medium opacity-0 group-hover:opacity-100 transition-opacity ${c.dark ? 'text-cream' : 'text-burgundy'}">Copiar</span>
+                </div>
+                <div class="p-5">
+                    <h4 class="font-serif text-lg text-burgundy mb-1">${c.name}</h4>
+                    <p class="text-xs text-burgundyDark/75 mb-3">${c.role}</p>
+                    <div class="text-[11px] font-mono text-burgundyDark/60 border-t border-champagne/70 pt-2.5 flex justify-between">
+                        <span>RGB ${c.rgb}</span>
+                        <span>CMYK ${c.cmyk}</span>
+                    </div>
+                </div>
+            `;
+            paletteGrid.appendChild(card);
+        });
+
+        // Copy HEX with clipboard fallback
+        function copyHex(hex, name) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(hex).then(() => {
+                    showToast(`¡Copiado! ${name} (${hex})`);
+                }).catch(() => fallbackCopy(hex, name));
+            } else {
+                fallbackCopy(hex, name);
+            }
+        }
+
+        function fallbackCopy(hex, name) {
+            const temp = document.createElement('textarea');
+            temp.value = hex;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`¡Copiado! ${name} (${hex})`);
+        }
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-message');
+            msg.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-active');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-active');
+            }, 2400);
+        }
+
+        // Interactive Typography Tester
+        const typoInput = document.getElementById('typo-input');
+        const previewTitle = document.getElementById('preview-title');
+        const previewSubtitle = document.getElementById('preview-subtitle');
+
+        typoInput.addEventListener('input', (e) => {
+            const val = e.target.value.trim() || 'Nueva temporada en MAEVA';
+            previewTitle.textContent = val;
+            previewSubtitle.textContent = val;
+        });
+
+        // Mobile Navigation Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
