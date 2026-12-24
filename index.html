@@ -431,7 +431,7 @@
                 <h2 class="font-serif text-3xl sm:text-4xl text-burgundy">Nuestro Catálogo</h2>
             </div>
             <p id="results-counter" class="text-xs font-medium text-burgundyDark/65">
-                Mostrando 12 prendas
+                Cargando prendas...
             </p>
         </div>
 
@@ -461,9 +461,71 @@
             </label>
         </div>
 
+        <!-- Loading State (breve estado de carga mientras se descarga el CSV) -->
+        <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" aria-live="polite" aria-busy="true">
+            <div class="bg-white/75 border border-champagne rounded-2xl overflow-hidden animate-pulse">
+                <div class="aspect-[3/4] bg-champagne/45"></div>
+                <div class="p-5 space-y-3">
+                    <div class="h-2.5 w-24 bg-champagne/70 rounded-full"></div>
+                    <div class="h-5 w-3/4 bg-champagne/70 rounded-full"></div>
+                    <div class="h-4 w-28 bg-champagne/60 rounded-full"></div>
+                    <div class="flex gap-2 pt-2">
+                        <div class="h-8 w-10 bg-champagne/60 rounded-lg"></div>
+                        <div class="h-8 w-10 bg-champagne/60 rounded-lg"></div>
+                        <div class="h-8 w-10 bg-champagne/60 rounded-lg"></div>
+                    </div>
+                    <div class="h-11 w-full bg-champagne/65 rounded-full mt-4"></div>
+                </div>
+            </div>
+            <div class="hidden sm:block bg-white/75 border border-champagne rounded-2xl overflow-hidden animate-pulse">
+                <div class="aspect-[3/4] bg-champagne/45"></div>
+                <div class="p-5 space-y-3">
+                    <div class="h-2.5 w-24 bg-champagne/70 rounded-full"></div>
+                    <div class="h-5 w-3/4 bg-champagne/70 rounded-full"></div>
+                    <div class="h-4 w-28 bg-champagne/60 rounded-full"></div>
+                    <div class="flex gap-2 pt-2">
+                        <div class="h-8 w-10 bg-champagne/60 rounded-lg"></div>
+                        <div class="h-8 w-10 bg-champagne/60 rounded-lg"></div>
+                        <div class="h-8 w-10 bg-champagne/60 rounded-lg"></div>
+                    </div>
+                    <div class="h-11 w-full bg-champagne/65 rounded-full mt-4"></div>
+                </div>
+            </div>
+            <div class="hidden lg:block bg-white/75 border border-champagne rounded-2xl overflow-hidden animate-pulse">
+                <div class="aspect-[3/4] bg-champagne/45"></div>
+                <div class="p-5 space-y-3">
+                    <div class="h-2.5 w-24 bg-champagne/70 rounded-full"></div>
+                    <div class="h-5 w-3/4 bg-champagne/70 rounded-full"></div>
+                    <div class="h-4 w-28 bg-champagne/60 rounded-full"></div>
+                    <div class="flex gap-2 pt-2">
+                        <div class="h-8 w-10 bg-champagne/60 rounded-lg"></div>
+                        <div class="h-8 w-10 bg-champagne/60 rounded-lg"></div>
+                        <div class="h-8 w-10 bg-champagne/60 rounded-lg"></div>
+                    </div>
+                    <div class="h-11 w-full bg-champagne/65 rounded-full mt-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error State (si falla la carga desde Google Sheets) -->
+        <div id="error-state" class="hidden text-center py-16 px-6 bg-white/60 border border-champagne rounded-3xl">
+            <div class="w-14 h-14 rounded-full bg-cream border border-champagne mx-auto mb-4 flex items-center justify-center text-burgundy">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"></path>
+                </svg>
+            </div>
+            <h3 class="font-serif text-2xl text-burgundy mb-2">No pudimos cargar el catálogo</h3>
+            <p id="error-state-message" class="text-xs sm:text-sm text-burgundyDark/75 mb-6 max-w-md mx-auto">
+                Hubo un inconveniente al conectar con el listado de prendas. Probá nuevamente en unos segundos o escribinos por WhatsApp.
+            </p>
+            <button id="retry-load-btn" type="button" data-butterfly-perch class="bg-burgundy hover:bg-olive text-cream px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-colors">
+                Reintentar carga
+            </button>
+        </div>
+
         <!-- Products Grid -->
-        <div id="productos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            <!-- Rendered by JavaScript -->
+        <div id="productos-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Rendered dynamically from Google Sheets CSV -->
         </div>
 
         <!-- Empty Filter State -->
@@ -818,27 +880,57 @@
         </aside>
     </div>
 
-    <!-- Product Data File (Clean JS Array, ready for local use & GitHub Pages) -->
-    <script src="productos.js"></script>
-
     <script>
         // =====================================================================
-        // CONFIGURACIÓN RÁPIDA DE MAEVA — WhatsApp oficial
+        // CONFIGURACIÓN RÁPIDA DE MAEVA — WhatsApp oficial & Google Sheets CSV
         // =====================================================================
         const WHATSAPP_NUMERO = "5493755531826"; // +54 9 3755 53-1826 (sin "+" ni espacios)
         const STORAGE_KEY = "maeva_carrito_v1";
-        const CATEGORIAS = [
-            "Todas",
-            "Urbano / Casual",
-            "Noche / Vestidos",
-            "Línea Deportiva",
-            "Ropa Interior",
-            "Jeans",
-            "Accesorios"
-        ];
+        const GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSHQU6unEQ6nxQxYTDAHVlh47rCTESXowdwcaf01rnp7D-8kTz_v9VyCCczZkLbPaazpsXT22lZR6Cg/pub?gid=0&single=true&output=csv";
+
+        // Mapa de colores habituales para mostrar la bolita de color con fidelidad visual
+        const MAPA_COLORES_HEX = {
+            "negro": "#1F1B1D",
+            "blanco": "#FAF8F5",
+            "crema": "#F3E9DC",
+            "marfil": "#F6EFE4",
+            "beige": "#DFCBB5",
+            "arena": "#D8C3A5",
+            "natural": "#EFE6D8",
+            "champagne": "#DFCBB5",
+            "borgoña": "#5E0B22",
+            "borgona": "#5E0B22",
+            "bordó": "#5E0B22",
+            "bordo": "#5E0B22",
+            "vino": "#4B081B",
+            "oliva": "#4A4D16",
+            "verde oliva": "#4A4D16",
+            "verde": "#3F6A4A",
+            "terracota": "#C27B66",
+            "suela": "#9E6240",
+            "marrón": "#6E4735",
+            "marron": "#6E4735",
+            "chocolate": "#4B2E22",
+            "camel": "#B6895B",
+            "rojo": "#9E1B2B",
+            "rosa": "#D9A7A7",
+            "nude": "#D8B4A0",
+            "lila": "#A68BB8",
+            "azul": "#3E5673",
+            "azul clásico": "#3E5673",
+            "azul marino": "#1F2E46",
+            "celeste": "#8DA6BF",
+            "denim": "#4C6A88",
+            "gris": "#7A7A7A",
+            "amarillo": "#D4A64A",
+            "mostaza": "#B88A2E",
+            "dorado": "#D4AF6A",
+            "plateado": "#C0C4C9"
+        };
 
         // Estado de la aplicación
-        const productos = Array.isArray(window.MAEVA_PRODUCTOS) ? window.MAEVA_PRODUCTOS : [];
+        let productos = [];
+        let categorias = ["Todas"];
         let categoriaActiva = "Todas";
         let busquedaActiva = "";
         let soloDisponibles = false;
@@ -847,15 +939,13 @@
 
         // Selección actual de talle y color por tarjeta de producto
         const seleccionProducto = {};
-        productos.forEach(p => {
-            seleccionProducto[p.id] = {
-                talle: p.talles[0] || "Único",
-                color: p.colores[0]?.nombre || "Único"
-            };
-        });
 
         // Referencias DOM
         const filtersEl = document.getElementById("category-filters");
+        const loadingStateEl = document.getElementById("loading-state");
+        const errorStateEl = document.getElementById("error-state");
+        const errorStateMessageEl = document.getElementById("error-state-message");
+        const retryLoadBtn = document.getElementById("retry-load-btn");
         const gridEl = document.getElementById("productos-grid");
         const emptyStateEl = document.getElementById("empty-state");
         const counterEl = document.getElementById("results-counter");
@@ -883,12 +973,182 @@
             directWaLink.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent("¡Hola MAEVA! Quisiera hacer una consulta sobre horarios y prendas del catálogo.")}`;
         }
 
-        // Formateador de precio ARS ($48.900)
-        function formatearPrecio(valor) {
-            return "$" + Number(valor || 0).toLocaleString("es-AR");
+        // Escape seguro para textos dinámicos provenientes del CSV
+        function escaparHTML(texto) {
+            return String(texto ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
         }
 
-        // Generador de imagen placeholder limpia y editorial en estética MAEVA (cuando producto.imagen === "")
+        // Conversor de links de Google Drive a thumbnail de alta calidad (si no es Drive, devuelve tal cual)
+        function convertirImagenDrive(url) {
+            const limpia = String(url || "").trim();
+            if (!limpia) return "";
+            if (/drive\.google\.com|docs\.google\.com/i.test(limpia)) {
+                const match = limpia.match(/[-\w]{25,}/);
+                if (match) {
+                    return `https://drive.google.com/thumbnail?id=${match[0]}&sz=w1000`;
+                }
+            }
+            return limpia;
+        }
+
+        // Parser de precio flexible ("$15,000", "$34.500", "34500", "15.000,50")
+        function parsearPrecio(valor) {
+            if (typeof valor === "number" && !Number.isNaN(valor)) return valor;
+            let limpio = String(valor || "").trim().replace(/[$\s]/g, "");
+            if (!limpio) return 0;
+
+            // Si tiene decimales finales de 2 dígitos tras coma o punto (ej. 15.000,50 o 15,000.50)
+            if (/[.,]\d{2}$/.test(limpio) && /[.,]\d{3}[.,]\d{2}$/.test(limpio)) {
+                limpio = limpio.slice(0, -3);
+            }
+            // Eliminar separadores de miles (puntos o comas)
+            const soloEntero = limpio.replace(/[.,]/g, "");
+            const numero = Number(soloEntero);
+            return Number.isFinite(numero) ? numero : 0;
+        }
+
+        // Formateador de precio ARS ($34.500)
+        function formatearPrecio(valor) {
+            return "$" + Math.round(Number(valor || 0)).toLocaleString("es-AR");
+        }
+
+        // Obtener hex aproximado a partir del nombre del color
+        function obtenerHexColor(nombreColor) {
+            const clave = String(nombreColor || "")
+                .trim()
+                .toLowerCase();
+            if (MAPA_COLORES_HEX[clave]) return MAPA_COLORES_HEX[clave];
+            const sinTildes = clave.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            if (MAPA_COLORES_HEX[sinTildes]) return MAPA_COLORES_HEX[sinTildes];
+            for (const [nombre, hex] of Object.entries(MAPA_COLORES_HEX)) {
+                if (sinTildes.includes(nombre)) return hex;
+            }
+            return "#5E0B22";
+        }
+
+        // Parser CSV liviano que respeta campos entre comillas, comas internas y comillas escapadas ("")
+        function parsearCSV(textoCSV) {
+            const contenido = String(textoCSV || "").replace(/^\uFEFF/, "");
+            const filas = [];
+            let filaActual = [];
+            let campoActual = "";
+            let dentroDeComillas = false;
+
+            for (let i = 0; i < contenido.length; i++) {
+                const char = contenido[i];
+                const next = contenido[i + 1];
+
+                if (dentroDeComillas) {
+                    if (char === '"' && next === '"') {
+                        campoActual += '"';
+                        i++;
+                    } else if (char === '"') {
+                        dentroDeComillas = false;
+                    } else {
+                        campoActual += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        dentroDeComillas = true;
+                    } else if (char === ",") {
+                        filaActual.push(campoActual.trim());
+                        campoActual = "";
+                    } else if (char === "\r" && next === "\n") {
+                        filaActual.push(campoActual.trim());
+                        filas.push(filaActual);
+                        filaActual = [];
+                        campoActual = "";
+                        i++;
+                    } else if (char === "\n" || char === "\r") {
+                        filaActual.push(campoActual.trim());
+                        filas.push(filaActual);
+                        filaActual = [];
+                        campoActual = "";
+                    } else {
+                        campoActual += char;
+                    }
+                }
+            }
+
+            if (campoActual.length > 0 || filaActual.length > 0) {
+                filaActual.push(campoActual.trim());
+                filas.push(filaActual);
+            }
+
+            return filas.filter(fila => fila.some(celda => celda !== ""));
+        }
+
+        // Transformar filas del CSV en objetos de producto normalizados
+        function mapearProductosDesdeCSV(textoCSV) {
+            const filas = parsearCSV(textoCSV);
+            if (filas.length < 2) return [];
+
+            const encabezados = filas[0].map(h =>
+                h.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim()
+            );
+            const columnasEsperadas = ["id", "nombre", "categoria", "precio", "talles", "color", "stock", "imagen", "etiqueta"];
+
+            const idx = {};
+            columnasEsperadas.forEach((col, posDefault) => {
+                const encontrado = encabezados.indexOf(col);
+                idx[col] = encontrado !== -1 ? encontrado : posDefault;
+            });
+            const idxDesc = encabezados.indexOf("descripcion");
+
+            return filas.slice(1).map((fila, i) => {
+                const leer = (col) => (fila[idx[col]] ?? "").trim();
+                const nombre = leer("nombre");
+                if (!nombre) return null;
+
+                const id = leer("id") || `producto-${i + 1}`;
+                const categoria = leer("categoria") || "Catálogo";
+                const precio = parsearPrecio(leer("precio"));
+
+                const tallesRaw = leer("talles");
+                const talles = tallesRaw
+                    ? tallesRaw.split(/[,;]/).map(t => t.trim()).filter(Boolean)
+                    : ["Único"];
+
+                const colorRaw = leer("color");
+                const coloresNombres = colorRaw
+                    ? colorRaw.split(/[,;]/).map(c => c.trim()).filter(Boolean)
+                    : ["Único"];
+                const colores = coloresNombres.map(c => ({
+                    nombre: c,
+                    hex: obtenerHexColor(c)
+                }));
+
+                const stockNorm = leer("stock")
+                    .toUpperCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "");
+                const disponible = stockNorm === "SI" || stockNorm === "YES" || stockNorm === "TRUE" || stockNorm === "1" || stockNorm === "DISPONIBLE";
+
+                const imagen = convertirImagenDrive(leer("imagen"));
+                const etiqueta = leer("etiqueta");
+                const descripcion = idxDesc !== -1 ? (fila[idxDesc] ?? "").trim() : "";
+
+                return {
+                    id,
+                    nombre,
+                    categoria,
+                    precio,
+                    talles,
+                    colores,
+                    disponible,
+                    imagen,
+                    etiqueta,
+                    descripcion
+                };
+            }).filter(Boolean);
+        }
+
+        // Generador de imagen placeholder limpia y editorial en estética MAEVA (fallback si no hay foto o falla)
         function obtenerPlaceholderSVG(producto) {
             const iconosPorCategoria = {
                 "Urbano / Casual": '<path d="M12 6a2 2 0 10-2-2c0 1.2.8 2 2 2v2l8.5 5.2a1.5 1.5 0 01-.8 2.8H4.3a1.5 1.5 0 01-.8-2.8L12 8z"/>',
@@ -910,29 +1170,29 @@
                             ${iconPath}
                         </svg>
                     </div>
-                    <span class="text-[10px] uppercase tracking-[0.25em] text-olive/80 font-semibold">${producto.categoria}</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-olive/80 font-semibold">${escaparHTML(producto.categoria)}</span>
                     <span class="font-serif italic text-xs text-burgundyDark/55 mt-1">Foto de prenda próximamente</span>
                 </div>
             `;
         }
 
-        // Renderizar chips de categorías
+        // Renderizar chips de categorías dinámicamente a partir del Google Sheet
         function renderFiltros() {
-            filtersEl.innerHTML = CATEGORIAS.map(cat => {
+            filtersEl.innerHTML = categorias.map(cat => {
                 const activa = cat === categoriaActiva;
                 return `
                     <button
                         type="button"
                         role="tab"
                         aria-selected="${activa}"
-                        data-cat="${cat}"
+                        data-cat="${escaparHTML(cat)}"
                         class="shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all border ${
                             activa
                                 ? "bg-burgundy text-cream border-burgundy shadow-sm"
                                 : "bg-white/75 text-burgundyDark/80 border-champagne hover:border-burgundy/40 hover:text-burgundy"
                         }"
                     >
-                        ${cat}
+                        ${escaparHTML(cat)}
                     </button>
                 `;
             }).join("");
@@ -953,7 +1213,7 @@
             const filtrados = productos.filter(p => {
                 const coincideCat = categoriaActiva === "Todas" || p.categoria === categoriaActiva;
                 const coincideDisp = !soloDisponibles || p.disponible;
-                const textoBusqueda = `${p.nombre} ${p.categoria} ${p.descripcion} ${p.colores.map(c => c.nombre).join(" ")}`.toLowerCase();
+                const textoBusqueda = `${p.nombre} ${p.categoria} ${p.descripcion} ${p.etiqueta} ${p.colores.map(c => c.nombre).join(" ")} ${p.talles.join(" ")}`.toLowerCase();
                 const coincideBusq = !termino || textoBusqueda.includes(termino);
                 return coincideCat && coincideDisp && coincideBusq;
             });
@@ -964,20 +1224,35 @@
 
             if (filtrados.length === 0) {
                 gridEl.innerHTML = "";
+                gridEl.classList.add("hidden");
                 emptyStateEl.classList.remove("hidden");
                 return;
             }
 
             emptyStateEl.classList.add("hidden");
+            gridEl.classList.remove("hidden");
 
             gridEl.innerHTML = filtrados.map((p, index) => {
                 const sel = seleccionProducto[p.id];
                 const staggerDelay = Math.min(index * 45, 315);
                 const animacionClase = animarEntrada ? "card-stagger" : "";
                 const animacionEstilo = animarEntrada ? `style="--stagger-delay: ${staggerDelay}ms;"` : "";
+                const placeholderHTML = obtenerPlaceholderSVG(p);
                 const imagenHTML = p.imagen
-                    ? `<img src="${p.imagen}" alt="${p.nombre}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${!p.disponible ? 'grayscale opacity-70' : ''}">`
-                    : obtenerPlaceholderSVG(p);
+                    ? `
+                        <div class="w-full h-full relative">
+                            <img
+                                src="${escaparHTML(p.imagen)}"
+                                alt="${escaparHTML(p.nombre)}"
+                                loading="lazy"
+                                referrerpolicy="no-referrer"
+                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${!p.disponible ? 'grayscale opacity-70' : ''}"
+                            >
+                            <div class="hidden w-full h-full">${placeholderHTML}</div>
+                        </div>
+                    `
+                    : placeholderHTML;
 
                 const tallesHTML = p.talles.map(talle => {
                     const activo = sel.talle === talle;
@@ -985,8 +1260,8 @@
                         <button
                             type="button"
                             data-action="select-size"
-                            data-id="${p.id}"
-                            data-value="${talle}"
+                            data-id="${escaparHTML(p.id)}"
+                            data-value="${escaparHTML(talle)}"
                             ${!p.disponible ? "disabled" : ""}
                             class="min-w-[36px] h-8 px-2.5 rounded-lg text-xs font-medium border transition-colors ${
                                 activo && p.disponible
@@ -994,7 +1269,7 @@
                                     : "bg-cream/80 text-burgundyDark border-champagne hover:border-burgundy/50"
                             } ${!p.disponible ? "opacity-50 cursor-not-allowed" : ""}"
                         >
-                            ${talle}
+                            ${escaparHTML(talle)}
                         </button>
                     `;
                 }).join("");
@@ -1005,8 +1280,8 @@
                         <button
                             type="button"
                             data-action="select-color"
-                            data-id="${p.id}"
-                            data-value="${color.nombre}"
+                            data-id="${escaparHTML(p.id)}"
+                            data-value="${escaparHTML(color.nombre)}"
                             ${!p.disponible ? "disabled" : ""}
                             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border transition-colors ${
                                 activo && p.disponible
@@ -1015,7 +1290,7 @@
                             } ${!p.disponible ? "opacity-50 cursor-not-allowed" : ""}"
                         >
                             <span class="w-3 h-3 rounded-full border border-black/15 shrink-0" style="background-color: ${color.hex};"></span>
-                            <span>${color.nombre}</span>
+                            <span>${escaparHTML(color.nombre)}</span>
                         </button>
                     `;
                 }).join("");
@@ -1024,8 +1299,8 @@
 
                 return `
                     <article class="product-card ${animacionClase} group bg-white/80 border border-champagne rounded-2xl overflow-hidden flex flex-col hover:border-burgundy/40 ${!p.disponible ? "opacity-90" : ""}" ${animacionEstilo}>
-                        <!-- Imagen -->
-                        <div class="relative aspect-[4/4.3] bg-cream overflow-hidden border-b border-champagne/70">
+                        <!-- Imagen (proporción 3:4 con object-cover) -->
+                        <div class="relative aspect-[3/4] bg-cream overflow-hidden border-b border-champagne/70">
                             ${imagenHTML}
 
                             <!-- Etiqueta Disponible / Agotado -->
@@ -1037,28 +1312,28 @@
                                 ${p.disponible ? "Disponible" : "Agotado"}
                             </span>
 
-                            ${p.destacado && p.disponible ? `
-                                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-medium bg-cream/95 text-burgundy border border-champagne">
-                                    ${p.destacado}
+                            ${p.etiqueta ? `
+                                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-medium bg-cream/95 text-burgundy border border-champagne shadow-sm">
+                                    ${escaparHTML(p.etiqueta)}
                                 </span>
                             ` : ""}
                         </div>
 
                         <!-- Info -->
                         <div class="p-4 sm:p-5 flex flex-col flex-1">
-                            <span class="text-[10px] uppercase tracking-[0.2em] text-olive font-semibold mb-1">${p.categoria}</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-olive font-semibold mb-1">${escaparHTML(p.categoria)}</span>
 
                             <div class="flex items-start justify-between gap-3 mb-1.5">
-                                <h3 class="font-serif text-lg sm:text-xl text-burgundy leading-snug">${p.nombre}</h3>
+                                <h3 class="font-serif text-lg sm:text-xl text-burgundy leading-snug">${escaparHTML(p.nombre)}</h3>
                             </div>
 
-                            <p class="font-sans text-lg font-semibold text-burgundyDark mb-2">${formatearPrecio(p.precio)}</p>
-                            <p class="text-xs text-burgundyDark/75 leading-relaxed mb-4">${p.descripcion}</p>
+                            <p class="font-sans text-lg font-semibold text-burgundyDark ${p.descripcion ? "mb-2" : "mb-4"}">${formatearPrecio(p.precio)}</p>
+                            ${p.descripcion ? `<p class="text-xs text-burgundyDark/75 leading-relaxed mb-4">${escaparHTML(p.descripcion)}</p>` : ""}
 
                             <!-- Selector de Talle -->
                             <div class="mb-3.5">
                                 <span class="text-[10px] uppercase tracking-widest text-burgundyDark/60 font-semibold block mb-1.5">
-                                    Talle: <strong class="text-burgundy">${sel.talle}</strong>
+                                    Talle: <strong class="text-burgundy">${escaparHTML(sel.talle)}</strong>
                                 </span>
                                 <div class="flex flex-wrap gap-1.5">
                                     ${tallesHTML}
@@ -1068,7 +1343,7 @@
                             <!-- Selector de Color -->
                             <div class="mb-5">
                                 <span class="text-[10px] uppercase tracking-widest text-burgundyDark/60 font-semibold block mb-1.5">
-                                    Color: <strong class="text-burgundy">${sel.color}</strong>
+                                    Color: <strong class="text-burgundy">${escaparHTML(sel.color)}</strong>
                                 </span>
                                 <div class="flex flex-wrap gap-1.5">
                                     ${coloresHTML}
@@ -1081,7 +1356,7 @@
                                     <button
                                         type="button"
                                         data-action="add-to-cart"
-                                        data-id="${p.id}"
+                                        data-id="${escaparHTML(p.id)}"
                                         class="w-full bg-burgundy hover:bg-olive text-cream py-3 px-4 rounded-full text-xs uppercase tracking-[0.16em] font-semibold transition-colors flex items-center justify-center gap-2"
                                     >
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -1106,6 +1381,64 @@
                     </article>
                 `;
             }).join("");
+        }
+
+        // Descargar y cargar catálogo en vivo desde Google Sheets (CSV)
+        async function cargarCatalogoDesdeSheets() {
+            loadingStateEl.classList.remove("hidden");
+            errorStateEl.classList.add("hidden");
+            emptyStateEl.classList.add("hidden");
+            gridEl.classList.add("hidden");
+            counterEl.textContent = "Cargando prendas...";
+
+            try {
+                const respuesta = await fetch(GOOGLE_SHEETS_CSV_URL, { cache: "no-store" });
+                if (!respuesta.ok) {
+                    throw new Error(`HTTP ${respuesta.status}`);
+                }
+
+                const textoCSV = await respuesta.text();
+                const lista = mapearProductosDesdeCSV(textoCSV);
+
+                if (!lista.length) {
+                    throw new Error("El catálogo todavía no tiene prendas publicadas.");
+                }
+
+                productos = lista;
+
+                // Construir categorías únicas dinámicas respetando el orden del Sheet
+                const categoriasUnicas = [];
+                productos.forEach(p => {
+                    if (p.categoria && !categoriasUnicas.includes(p.categoria)) {
+                        categoriasUnicas.push(p.categoria);
+                    }
+                    if (!seleccionProducto[p.id]) {
+                        seleccionProducto[p.id] = {
+                            talle: p.talles[0] || "Único",
+                            color: p.colores[0]?.nombre || "Único"
+                        };
+                    }
+                });
+                categorias = ["Todas", ...categoriasUnicas];
+                if (!categorias.includes(categoriaActiva)) {
+                    categoriaActiva = "Todas";
+                }
+
+                loadingStateEl.classList.add("hidden");
+                renderFiltros();
+                renderProductos(true);
+            } catch (err) {
+                console.error("Error al cargar el catálogo desde Google Sheets:", err);
+                loadingStateEl.classList.add("hidden");
+                gridEl.classList.add("hidden");
+                emptyStateEl.classList.add("hidden");
+                errorStateEl.classList.remove("hidden");
+                counterEl.textContent = "Catálogo no disponible";
+                if (errorStateMessageEl) {
+                    errorStateMessageEl.textContent =
+                        "No pudimos actualizar las prendas desde Google Sheets. Verificá tu conexión y volvé a intentar.";
+                }
+            }
         }
 
         // Delegación de eventos en la grilla de productos
@@ -1267,21 +1600,21 @@
                 <div class="bg-white/85 border border-champagne rounded-2xl p-3.5 flex flex-col gap-2.5">
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <h4 class="font-serif text-base text-burgundy leading-snug">${item.nombre}</h4>
+                            <h4 class="font-serif text-base text-burgundy leading-snug">${escaparHTML(item.nombre)}</h4>
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-burgundyDark/75">
-                                <span>Talle: <strong class="text-burgundyDark">${item.talle}</strong></span>
+                                <span>Talle: <strong class="text-burgundyDark">${escaparHTML(item.talle)}</strong></span>
                                 <span class="inline-flex items-center gap-1">
-                                    <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background-color: ${item.colorHex};"></span>
-                                    <strong class="text-burgundyDark">${item.color}</strong>
+                                    <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background-color: ${escaparHTML(item.colorHex)};"></span>
+                                    <strong class="text-burgundyDark">${escaparHTML(item.color)}</strong>
                                 </span>
                             </div>
                         </div>
                         <button
                             type="button"
                             data-cart-action="remove"
-                            data-key="${item.key}"
+                            data-key="${escaparHTML(item.key)}"
                             class="p-1 text-burgundyDark/45 hover:text-burgundy transition-colors"
-                            aria-label="Quitar ${item.nombre}"
+                            aria-label="Quitar ${escaparHTML(item.nombre)}"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
@@ -1294,7 +1627,7 @@
                             <button
                                 type="button"
                                 data-cart-action="dec"
-                                data-key="${item.key}"
+                                data-key="${escaparHTML(item.key)}"
                                 class="w-7 h-7 flex items-center justify-center text-burgundy hover:bg-champagne/60 rounded-l-full text-sm font-semibold"
                                 aria-label="Restar unidad"
                             >−</button>
@@ -1302,7 +1635,7 @@
                             <button
                                 type="button"
                                 data-cart-action="inc"
-                                data-key="${item.key}"
+                                data-key="${escaparHTML(item.key)}"
                                 class="w-7 h-7 flex items-center justify-center text-burgundy hover:bg-champagne/60 rounded-r-full text-sm font-semibold"
                                 aria-label="Sumar unidad"
                             >+</button>
@@ -1481,11 +1814,15 @@
             elementos.forEach(el => observer.observe(el));
         }
 
+        // Escuchar botón de reintentar en estado de error
+        if (retryLoadBtn) {
+            retryLoadBtn.addEventListener("click", cargarCatalogoDesdeSheets);
+        }
+
         // Inicialización
-        renderFiltros();
-        renderProductos(true);
         renderCarrito();
         iniciarScrollReveal();
+        cargarCatalogoDesdeSheets();
     </script>
     <script src="maeva-mariposa.js" defer></script>
 </body>
