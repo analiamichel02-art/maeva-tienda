@@ -14,6 +14,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
+    <!-- Animaciones e isotipo oficial mariposa MAEVA (6.png) -->
+    <link rel="stylesheet" href="maeva-mariposa.css">
+
     <script>
         tailwind.config = {
             theme: {
@@ -36,26 +39,86 @@
     </script>
 
     <style>
-        /* Hero silk gradient with slow organic flow */
+        /* Hero silk & fine linen luxury background (pure CSS, GPU-friendly) */
         .hero-silk {
-            background: radial-gradient(circle at 20% 20%, rgba(132, 26, 56, 0.9) 0%, #5E0B22 45%, #3A0715 100%);
-            background-size: 160% 160%;
-            animation: silkFlow 14s ease-in-out infinite;
-        }
-        @keyframes silkFlow {
-            0% { background-position: 0% 25%; }
-            50% { background-position: 100% 75%; }
-            100% { background-position: 0% 25%; }
+            background-color: #3A0715;
+            background-image:
+                radial-gradient(ellipse 75% 65% at 18% 18%, rgba(132, 26, 56, 0.85) 0%, rgba(94, 11, 34, 0.35) 52%, transparent 78%),
+                radial-gradient(ellipse 68% 60% at 84% 78%, rgba(132, 26, 56, 0.65) 0%, rgba(94, 11, 34, 0.25) 50%, transparent 76%),
+                radial-gradient(ellipse 55% 42% at 72% 16%, rgba(232, 220, 203, 0.11) 0%, transparent 70%),
+                linear-gradient(135deg, #4B081B 0%, #5E0B22 46%, #3A0715 100%);
+            isolation: isolate;
         }
 
-        /* Subtle floating watermark in Hero */
-        @keyframes heroFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-14px) rotate(1.4deg); }
+        /* Slow breathing satin light waves (GPU transform only) */
+        .hero-silk::before {
+            content: "";
+            position: absolute;
+            inset: -22%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 46% 36% at 28% 34%, rgba(154, 34, 68, 0.52) 0%, transparent 70%),
+                radial-gradient(ellipse 42% 32% at 74% 62%, rgba(232, 220, 203, 0.13) 0%, rgba(223, 186, 120, 0.06) 38%, transparent 72%),
+                radial-gradient(ellipse 38% 48% at 54% 18%, rgba(132, 26, 56, 0.42) 0%, transparent 68%);
+            animation: silkWaveDrift 18s ease-in-out infinite;
+            will-change: transform, opacity;
         }
-        .hero-watermark-float {
-            animation: heroFloat 8s ease-in-out infinite;
-            will-change: transform;
+
+        /* Ultra-fine woven linen/silk textile texture (low opacity, tactile feel) */
+        .hero-silk::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.052;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M0 0h4v1H0zM4 4h4v1H4z' fill='%23F7F1E8' fill-opacity='0.65'/%3E%3Cpath d='M1 0h1v4H1zM5 4h1v4H5z' fill='%23E8DCCB' fill-opacity='0.5'/%3E%3Cpath d='M0 2h8v1H0z' fill='%23F7F1E8' fill-opacity='0.22'/%3E%3Cpath d='M3 0h1v8H3z' fill='%23E8DCCB' fill-opacity='0.22'/%3E%3C/svg%3E"),
+                repeating-linear-gradient(122deg, rgba(247, 241, 232, 0.28) 0px, rgba(247, 241, 232, 0.28) 1px, transparent 1px, transparent 6px);
+            background-size: 8px 8px, auto;
+        }
+
+        @keyframes silkWaveDrift {
+            0%, 100% {
+                transform: translate3d(-2.5%, -1.5%, 0) scale(1);
+                opacity: 0.88;
+            }
+            50% {
+                transform: translate3d(3%, 2.5%, 0) scale(1.06);
+                opacity: 1;
+            }
+        }
+
+        /* Minimal ambient golden-champagne dust motes in Hero */
+        .hero-ambient-dust {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .hero-dust-mote {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(250, 242, 228, 0.95) 0%, rgba(232, 201, 142, 0.55) 45%, rgba(232, 201, 142, 0) 75%);
+            will-change: transform, opacity;
+            animation: heroDustFloat var(--dust-dur, 13s) ease-in-out infinite;
+            animation-delay: var(--dust-delay, 0s);
+        }
+        @keyframes heroDustFloat {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(0.9);
+                opacity: 0.2;
+            }
+            45% {
+                transform: translate3d(var(--dust-dx, 10px), var(--dust-dy, -16px), 0) scale(1.18);
+                opacity: 0.58;
+            }
+            75% {
+                transform: translate3d(calc(var(--dust-dx, 10px) * 0.4), calc(var(--dust-dy, -16px) * 0.65), 0) scale(1);
+                opacity: 0.34;
+            }
         }
 
         /* Soft diagonal shimmer on primary Hero CTA */
@@ -190,13 +253,17 @@
                 scroll-behavior: auto !important;
             }
             .hero-silk,
-            .hero-watermark-float,
+            .hero-silk::before,
+            .hero-dust-mote,
             .btn-shimmer::after,
             .marquee-track,
             .card-stagger,
             .badge-pop,
             .toast-active {
                 animation: none !important;
+            }
+            .hero-dust-mote {
+                opacity: 0.28 !important;
             }
             .btn-shimmer::after {
                 display: none !important;
@@ -300,8 +367,13 @@
 
     <!-- a) HERO -->
     <section id="top" class="hero-silk text-cream relative overflow-hidden px-4 py-12 sm:py-20">
-        <!-- Subtle Original Logo Watermark with gentle float -->
-        <img src="logo.png" alt="" aria-hidden="true" class="hero-watermark-float w-[360px] sm:w-[500px] h-auto object-contain logo-cream opacity-[0.05] absolute -right-14 -bottom-10 pointer-events-none select-none">
+        <!-- Minimal Ambient Golden Dust Motes -->
+        <div class="hero-ambient-dust" aria-hidden="true">
+            <span class="hero-dust-mote w-2 h-2" style="top: 22%; left: 16%; --dust-dur: 12s; --dust-delay: -2s; --dust-dx: 10px; --dust-dy: -16px;"></span>
+            <span class="hero-dust-mote w-1.5 h-1.5" style="top: 66%; left: 12%; --dust-dur: 15s; --dust-delay: -6s; --dust-dx: 12px; --dust-dy: -14px;"></span>
+            <span class="hero-dust-mote w-2 h-2" style="top: 26%; right: 15%; --dust-dur: 14s; --dust-delay: -4s; --dust-dx: -11px; --dust-dy: -18px;"></span>
+            <span class="hero-dust-mote w-1.5 h-1.5" style="top: 72%; right: 18%; --dust-dur: 11.5s; --dust-delay: -8s; --dust-dx: -9px; --dust-dy: -14px;"></span>
+        </div>
 
         <div class="max-w-3xl mx-auto text-center relative z-10">
             <!-- Shipping & Pickup Pill -->
@@ -318,13 +390,11 @@
                 <img src="logo.png" alt="MAEVA" class="w-48 sm:w-64 md:w-72 h-auto object-contain logo-cream mx-auto">
             </div>
 
-            <!-- Divider -->
-            <div class="flex items-center gap-4 w-48 sm:w-64 mx-auto my-4 opacity-70">
-                <span class="h-px flex-1 bg-champagne"></span>
-                <svg class="w-3 h-3 text-champagne" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
-                </svg>
-                <span class="h-px flex-1 bg-champagne"></span>
+            <!-- Divider con isotipo oficial mariposa 6.png -->
+            <div class="flex items-center gap-4 w-48 sm:w-64 mx-auto my-4 opacity-90">
+                <span class="h-px flex-1 bg-champagne/75"></span>
+                <img src="mariposa-crema.png" alt="" aria-hidden="true" class="w-6 h-auto object-contain maeva-isotipo maeva-isotipo--glow-cream">
+                <span class="h-px flex-1 bg-champagne/75"></span>
             </div>
 
             <!-- Tagline -->
@@ -338,13 +408,13 @@
 
             <!-- Hero CTAs -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a href="#catalogo" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cream text-burgundy hover:bg-champagne px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold transition-colors shadow-sm">
+                <a href="#catalogo" data-butterfly-perch data-butterfly-variant="cream" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cream text-burgundy hover:bg-champagne px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold transition-colors shadow-sm">
                     Ver catálogo
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
                     </svg>
                 </a>
-                <a href="#info-util" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-champagne/50 text-cream hover:bg-cream/10 px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-colors">
+                <a href="#info-util" data-butterfly-perch data-butterfly-variant="cream" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-champagne/50 text-cream hover:bg-cream/10 px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-colors">
                     Envíos y Talles
                 </a>
             </div>
@@ -414,6 +484,7 @@
 
         <!-- Banner Grupo de Novedades por WhatsApp -->
         <div class="reveal mt-12 sm:mt-16 bg-olive text-cream rounded-3xl p-6 sm:p-9 border border-olive flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+            <img src="mariposa-crema.png" alt="" aria-hidden="true" class="w-44 sm:w-56 h-auto object-contain opacity-[0.08] absolute -right-8 -bottom-8 rotate-[-14deg] maeva-isotipo">
             <div class="text-center md:text-left max-w-xl relative z-10">
                 <span class="inline-block text-[10px] uppercase tracking-[0.25em] text-champagne font-semibold mb-2">Comunidad MAEVA</span>
                 <h3 class="font-serif text-2xl sm:text-3xl text-cream mb-2">Sumate a nuestro grupo de novedades</h3>
@@ -1416,5 +1487,6 @@
         renderCarrito();
         iniciarScrollReveal();
     </script>
+    <script src="maeva-mariposa.js" defer></script>
 </body>
 </html>
