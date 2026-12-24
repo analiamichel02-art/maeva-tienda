@@ -10,6 +10,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Animaciones e isotipo oficial mariposa MAEVA (6.png) -->
+    <link rel="stylesheet" href="maeva-mariposa.css">
     
     <script>
         tailwind.config = {
@@ -160,12 +163,10 @@
                 <div class="px-6 py-4 sm:px-8 sm:py-5 flex items-center justify-center">
                     <img src="logo.png" alt="MAEVA — Logotipo oficial" class="w-56 sm:w-72 md:w-80 h-auto object-contain logo-cream mx-auto">
                 </div>
-                <div class="flex items-center gap-4 w-56 sm:w-72 my-4 opacity-70">
-                    <span class="h-px flex-1 bg-champagne"></span>
-                    <svg class="w-3 h-3 text-champagne" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
-                    </svg>
-                    <span class="h-px flex-1 bg-champagne"></span>
+                <div class="flex items-center gap-4 w-56 sm:w-72 my-4 opacity-90">
+                    <span class="h-px flex-1 bg-champagne/75"></span>
+                    <img src="mariposa-crema.png" alt="" aria-hidden="true" class="w-6 h-auto object-contain maeva-isotipo maeva-isotipo--glow-cream">
+                    <span class="h-px flex-1 bg-champagne/75"></span>
                 </div>
                 <p class="font-serif italic text-xl sm:text-2xl text-champagne font-normal">
                     Ropa, accesorios y más
@@ -269,14 +270,10 @@
                         <p class="text-xs text-burgundyDark/75 leading-relaxed">Desde el armado de cada look hasta el packaging y la atención personalizada.</p>
                     </div>
 
-                    <!-- Pillar 4: Butterfly (monoline) -->
+                    <!-- Pillar 4: Official MAEVA Butterfly (6.png) -->
                     <div class="bg-white/60 border border-champagne rounded-2xl p-6 hover:border-burgundy/40 transition-colors">
-                        <div class="w-12 h-12 rounded-full bg-cream border border-champagne flex items-center justify-center text-burgundy mb-5">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                                <path d="M12 8v10"/>
-                                <path d="M12 8c-2-4-8-5-9-1s3 6 5 7c-2 2-3 5-1 6 3 1 5-2 5-5"/>
-                                <path d="M12 8c2-4 8-5 9-1s-3 6-5 7c2 2 3 5 1 6-3 1-5-2-5-5"/>
-                            </svg>
+                        <div class="w-12 h-12 rounded-full bg-cream border border-champagne flex items-center justify-center mb-5">
+                            <img src="mariposa-bordo.png" alt="Isotipo mariposa MAEVA" class="w-7 h-auto object-contain maeva-isotipo">
                         </div>
                         <h4 class="font-serif text-xl text-burgundy mb-1">Siempre</h4>
                         <p class="text-xs uppercase tracking-wider text-olive font-medium mb-2">con vos</p>
@@ -763,5 +760,6 @@
             });
         });
     </script>
+    <script src="maeva-mariposa.js" defer></script>
 </body>
 </html>
